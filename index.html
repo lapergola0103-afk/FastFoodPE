@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="La Pérgola Fast Food Pe — Hamburguesas artesanales con sabor de barrio. Charapita Power, Mega Carnívora, Salchipapas. Lima, Perú. Como en casa, pero mejor."/>
+<title>La Pérgola Fast Food Pe — Hamburguesas Artesanales · Lima, Perú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,wght@0,300;0,700;0,900;1,700;1,900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0F0A04;
+  --ink2:#1E140A;
+  --brown:#3D1F0A;
+  --wood:#7A3E18;
+  --amber:#C8820A;
+  --gold:#E8A820;
+  --cream:#FAF3E0;
+  --cream2:#F5EAC8;
+  --green:#1A3A1A;
+  --green2:#2D5A2A;
+  --red:#B82000;
+  --red2:#E03010;
+  --white:#FEFCF7;
+  --muted:#8A6040;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--cream);overflow-x:hidden}
+img{max-width:100%}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;
+  transition:background .35s,border-color .35s;
+}
+#nav.solid{
+  background:rgba(15,10,4,.96);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(232,168,32,.15);
+}
+.nlogo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.nlogo-mark{
+  width:38px;height:38px;background:var(--amber);border-radius:3px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.nlogo-mark svg{width:24px;height:24px}
+.nlogo-text b{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.06em;color:var(--cream);line-height:1}
+.nlogo-text span{font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);opacity:.8}
+.nlinks{display:flex;align-items:center;gap:.1rem;list-style:none}
+.nlinks a{
+  display:block;padding:.45rem .85rem;
+  font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(250,243,224,.6);text-decoration:none;border-radius:2px;
+  transition:color .2s,background .2s;
+}
+.nlinks a:hover{color:var(--gold);background:rgba(232,168,32,.08)}
+.nlinks .ncta{
+  background:var(--red);color:white !important;
+  margin-left:.5rem;padding:.45rem 1.1rem !important;
+  border-radius:2px;transition:background .2s,transform .2s !important;
+}
+.nlinks .ncta:hover{background:var(--red2) !important;transform:translateY(-1px)}
+.nburger{display:none;background:none;border:none;cursor:pointer;padding:.4rem}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 80% at 65% 50%,rgba(200,130,10,.18) 0%,transparent 60%),
+    linear-gradient(120deg,#0F0A04 0%,#1E140A 55%,#0A0603 100%);
+}
+/* Dark vignette left */
+.hero-vig{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(10,6,3,.95) 0%,rgba(10,6,3,.7) 38%,transparent 65%);
+  z-index:1;
+}
+/* Product image right */
+.hero-img{
+  position:absolute;right:-5%;top:0;bottom:0;width:65%;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 50%,rgba(200,130,10,.25) 0%,transparent 70%),
+    linear-gradient(180deg,transparent 0%,rgba(10,6,3,.5) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18rem;line-height:1;
+  filter:drop-shadow(0 0 80px rgba(200,130,10,.3));
+}
+.hero-img-emoji{
+  animation:heroFloat 4s ease-in-out infinite;
+  display:block;
+}
+@keyframes heroFloat{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-16px) rotate(2deg)}
+}
+/* Noise overlay */
+.hero-noise{
+  position:absolute;inset:0;z-index:0;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 3rem;max-width:580px;
+  padding-top:5rem;
+}
+.hero-new-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--red);color:white;
+  font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.12em;
+  padding:.25rem .8rem;border-radius:2px;margin-bottom:1.2rem;
+  animation:badgePulse 2.5s ease-in-out infinite;
+}
+@keyframes badgePulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(184,32,0,.5)}
+  50%{box-shadow:0 0 0 8px rgba(184,32,0,0)}
+}
+.hero-product-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,8vw,6.5rem);
+  line-height:.92;letter-spacing:.04em;
+  color:var(--cream);
+  margin-bottom:.5rem;
+}
+.hero-product-name span{color:var(--gold);display:block}
+.hero-tagline{
+  font-family:'Fraunces',serif;
+  font-size:clamp(1rem,2.5vw,1.35rem);
+  font-style:italic;font-weight:300;
+  color:rgba(250,243,224,.8);line-height:1.55;
+  margin-bottom:.4rem;
+}
+.hero-tagline strong{color:var(--gold);font-style:normal;font-weight:700}
+.hero-price-row{
+  display:flex;align-items:baseline;gap:.5rem;
+  margin:1.4rem 0 .5rem;
+}
+.hero-price{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3.5rem;color:var(--gold);letter-spacing:.02em;line-height:1;
+}
+.hero-price-note{font-size:.75rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.hero-chips{
+  display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.8rem;
+}
+.hero-chip{
+  font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:.25rem .6rem;border:1px solid rgba(232,168,32,.3);
+  border-radius:2px;color:rgba(232,168,32,.8);
+  background:rgba(232,168,32,.06);
+}
+.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;border-radius:2px;transition:all .25s;font-weight:700}
+.btn-red{background:var(--red);color:white;padding:.85rem 2rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.btn-red:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 10px 30px rgba(184,32,0,.4)}
+.btn-outline{background:transparent;color:var(--cream);border:1px solid rgba(250,243,224,.25);padding:.85rem 2rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--ink);padding:.85rem 2rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.btn-gold:hover{background:#F5C040;transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,168,32,.4)}
+.btn-sm{padding:.55rem 1.2rem;font-size:.7rem}
+.btn-green{background:var(--green2);color:white}
+.btn-green:hover{background:#3A7A36;transform:translateY(-2px)}
+
+/* Hero scroll indicator */
+.hero-scroll{
+  position:absolute;bottom:2rem;left:3rem;z-index:2;
+  display:flex;align-items:center;gap:.75rem;
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,243,224,.3);
+}
+.hero-scroll-line{width:40px;height:1px;background:rgba(250,243,224,.2)}
+
+/* ── SECTIONS ── */
+.sec{position:relative}
+.wrap{max-width:1140px;margin:0 auto;padding:5rem 2rem}
+.wrap-sm{max-width:1140px;margin:0 auto;padding:3.5rem 2rem}
+
+/* Section headers */
+.sh{text-align:center;margin-bottom:3rem}
+.sh-eyebrow{
+  font-size:.6rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:.6rem;
+  display:flex;align-items:center;justify-content:center;gap:.8rem;
+}
+.sh-eyebrow::before,.sh-eyebrow::after{content:'';width:24px;height:1px;background:var(--amber);opacity:.6}
+.sh-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.2rem,5vw,3.8rem);letter-spacing:.04em;
+  color:var(--cream);line-height:1;margin-bottom:.5rem;
+}
+.sh-title .acc{color:var(--gold)}
+.sh-sub{font-size:.9rem;color:rgba(250,243,224,.55);font-weight:300;max-width:500px;margin:0 auto;line-height:1.8}
+
+/* ── FAVORITOS ── */
+#favoritos{background:var(--ink2)}
+.fav-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.2rem;
+}
+.fav-card{
+  position:relative;border-radius:6px;overflow:hidden;
+  background:var(--ink);border:1px solid rgba(232,168,32,.12);
+  transition:transform .3s,box-shadow .3s;cursor:pointer;
+  text-decoration:none;display:block;
+}
+.fav-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.fav-card.top-pick{border-color:var(--gold);border-width:1.5px}
+.fav-card-media{
+  width:100%;aspect-ratio:4/3;
+  display:flex;align-items:center;justify-content:center;
+  font-size:6rem;position:relative;
+}
+.fav-card-media::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(15,10,4,1) 0%,transparent 60%);
+}
+.fav-rank{
+  position:absolute;top:.8rem;left:.8rem;z-index:2;
+  font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1;
+  color:var(--gold);opacity:.6;
+}
+.fav-badge{
+  position:absolute;top:.8rem;right:.8rem;z-index:2;
+  font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:.2rem .55rem;border-radius:2px;
+}
+.badge-star{background:var(--gold);color:var(--ink)}
+.badge-hot{background:var(--red);color:white}
+.badge-new{background:var(--green2);color:white}
+.fav-body{padding:1.2rem 1.4rem 1.5rem}
+.fav-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.45rem;letter-spacing:.04em;color:var(--cream);
+  line-height:1;margin-bottom:.4rem;
+}
+.fav-desc{font-size:.78rem;color:rgba(250,243,224,.5);line-height:1.6;margin-bottom:1rem}
+.fav-footer{display:flex;align-items:center;justify-content:space-between}
+.fav-price{
+  font-family:'Bebas Neue',sans-serif;font-size:1.6rem;
+  color:var(--gold);line-height:1;
+}
+.fav-price sub{font-size:.7rem;font-weight:400;color:var(--muted)}
+.fav-order{
+  font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--red);display:flex;align-items:center;gap:.3rem;
+}
+.fav-order svg{width:12px;height:12px}
+/* gradient bg per card */
+.fc-1{background:linear-gradient(160deg,rgba(139,37,0,.4),rgba(15,10,4,1))}
+.fc-2{background:linear-gradient(160deg,rgba(107,58,31,.4),rgba(15,10,4,1))}
+.fc-3{background:linear-gradient(160deg,rgba(201,146,26,.3),rgba(15,10,4,1))}
+
+/* ── MENÚ TABS ── */
+#menu{background:var(--ink)}
+.menu-tabs-bar{
+  display:flex;
+  border-bottom:1px solid rgba(250,243,224,.08);
+  margin-bottom:3rem;overflow-x:auto;
+  scrollbar-width:none;
+}
+.menu-tabs-bar::-webkit-scrollbar{display:none}
+.mtab{
+  flex-shrink:0;
+  padding:.75rem 1.6rem;background:none;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(250,243,224,.4);
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:color .25s,border-color .25s;white-space:nowrap;
+}
+.mtab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.mtab:hover:not(.on){color:rgba(250,243,224,.7)}
+.mpanel{display:none}.mpanel.on{display:block}
+
+/* Burger grid */
+.burger-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+
+.bcard{
+  background:var(--ink2);border:1px solid rgba(250,243,224,.07);
+  border-radius:6px;overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.bcard:hover{transform:translateY(-4px);border-color:rgba(232,168,32,.25);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.bcard.star-card{border-color:rgba(232,168,32,.35)}
+.bcard.star-card::before{
+  content:'';display:block;height:3px;
+  background:linear-gradient(90deg,var(--amber),var(--gold),var(--red),var(--gold),var(--amber));
+}
+.bcard-thumb{
+  width:100%;aspect-ratio:16/10;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4.5rem;position:relative;overflow:hidden;
+}
+.bcard-thumb::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:60%;
+  background:linear-gradient(to top,var(--ink2),transparent);
+}
+.bcard-ribbon{
+  position:absolute;top:.7rem;left:.7rem;z-index:2;
+  font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:.2rem .55rem;border-radius:2px;
+}
+.rb-red{background:var(--red);color:white}
+.rb-gold{background:var(--gold);color:var(--ink)}
+.rb-dark{background:rgba(250,243,224,.12);color:rgba(250,243,224,.7)}
+.rb-green{background:var(--green2);color:white}
+.bcard-body{padding:1.1rem 1.3rem 1.4rem}
+.bcard-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.3rem;letter-spacing:.04em;color:var(--cream);
+  line-height:1;margin-bottom:.3rem;
+}
+.bcard-tagline{
+  font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:.55rem;
+}
+.bcard-desc{font-size:.78rem;color:rgba(250,243,224,.45);line-height:1.65;margin-bottom:1rem}
+.bcard-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:.9rem;border-top:1px solid rgba(250,243,224,.06);
+}
+.bcard-price{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold);line-height:1}
+.bcard-price sub{font-size:.65rem;font-weight:400;color:var(--muted)}
+.bcard-pill{
+  font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:.18rem .5rem;border-radius:2px;
+  background:rgba(250,243,224,.07);color:rgba(250,243,224,.5);
+}
+.menu-foot-note{
+  text-align:center;margin-top:2rem;padding-top:2rem;
+  border-top:1px solid rgba(250,243,224,.06);
+  font-size:.8rem;color:rgba(250,243,224,.35);font-style:italic;
+}
+.menu-foot-note strong{color:var(--gold);font-style:normal}
+
+/* Charapita featured */
+.chara-card{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--ink2);border-radius:8px;overflow:hidden;
+  border:1.5px solid var(--gold);margin-bottom:1.5rem;
+  position:relative;
+}
+.chara-card::before{content:'';display:block;position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red),var(--gold),var(--amber),var(--gold),var(--red))}
+.chara-visual{
+  background:linear-gradient(135deg,rgba(139,37,0,.6) 0%,rgba(15,10,4,1) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:3rem 2rem;gap:1rem;font-size:7rem;
+  position:relative;overflow:hidden;
+}
+.chara-visual::after{
+  content:'NUEVA';
+  position:absolute;top:1.2rem;left:-2rem;
+  background:var(--red);color:white;
+  font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.15em;
+  padding:.3rem 3rem;transform:rotate(-40deg);
+}
+.chara-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(200,130,10,.25) 0%,transparent 70%);
+}
+.chara-ingredients{
+  display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem;
+}
+.chara-ing{
+  font-size:.58rem;font-weight:700;letter-spacing:.06em;
+  background:rgba(250,243,224,.07);color:rgba(250,243,224,.55);
+  padding:.2rem .5rem;border-radius:2px;
+}
+.chara-info{padding:2.5rem 2.5rem 2.5rem;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.chara-label{
+  font-size:.6rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);
+  display:flex;align-items:center;gap:.5rem;
+}
+.chara-label::before{content:'';width:20px;height:1px;background:var(--amber)}
+.chara-name{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:.04em;color:var(--cream);line-height:.95}
+.chara-name span{color:var(--gold);display:block;font-size:3.2rem}
+.chara-tagline{
+  font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;
+  color:rgba(250,243,224,.75);line-height:1.6;font-weight:300;
+}
+.chara-prices{display:flex;align-items:flex-end;gap:1.5rem;margin-top:.5rem}
+.chara-price-main{
+  display:flex;flex-direction:column;gap:.15rem;
+}
+.chara-price-main .plabel{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.chara-price-main .pval{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--gold);line-height:1}
+.chara-price-xl{
+  display:flex;flex-direction:column;gap:.15rem;
+  padding:.6rem 1rem;
+  border:1px solid rgba(232,168,32,.25);border-radius:3px;
+}
+.chara-price-xl .plabel{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.chara-price-xl .pval{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:rgba(250,243,224,.7);line-height:1}
+.chara-price-xl .pnote{font-size:.65rem;color:rgba(250,243,224,.35);line-height:1.4}
+.chara-btns{display:flex;gap:.7rem;flex-wrap:wrap}
+
+/* Salchipapas */
+.salchi-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:start;
+}
+.salchi-main-card{
+  background:var(--ink2);border-radius:8px;overflow:hidden;
+  border:1px solid rgba(250,243,224,.08);
+}
+.salchi-header{
+  background:linear-gradient(135deg,rgba(200,130,10,.3) 0%,var(--ink) 100%);
+  padding:2rem;text-align:center;
+  font-size:5rem;
+}
+.salchi-body{padding:1.8rem 2rem}
+.salchi-title{
+  font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;
+  color:var(--cream);margin-bottom:.3rem;
+}
+.salchi-sub{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:.8rem}
+.salchi-desc{font-size:.85rem;color:rgba(250,243,224,.5);line-height:1.7;margin-bottom:1.5rem}
+.salchi-base-price{
+  display:flex;align-items:baseline;gap:.4rem;
+  margin-bottom:1.5rem;
+}
+.salchi-base-price .bp-label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.salchi-base-price .bp-val{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--gold);line-height:1}
+
+.extras-panel{
+  background:var(--ink2);border-radius:8px;padding:2rem;
+  border:1px solid rgba(250,243,224,.07);
+}
+.extras-title{
+  font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.06em;color:var(--cream);
+  margin-bottom:.3rem;
+}
+.extras-sub{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:1.4rem}
+.extras-grid{display:flex;flex-direction:column;gap:.5rem}
+.extra-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.7rem 1rem;
+  background:rgba(250,243,224,.04);border-radius:3px;
+  border:1px solid rgba(250,243,224,.05);
+  transition:border-color .2s,background .2s;cursor:pointer;
+}
+.extra-row:hover{background:rgba(232,168,32,.06);border-color:rgba(232,168,32,.2)}
+.extra-left{display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:rgba(250,243,224,.8)}
+.extra-emoji{font-size:1.1rem;width:1.4rem;text-align:center}
+.extra-price{
+  font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold);
+}
+.salchi-note{
+  margin-top:1.2rem;padding:.8rem 1rem;
+  background:rgba(232,168,32,.06);border-left:2px solid var(--gold);
+  font-size:.78rem;color:rgba(250,243,224,.55);line-height:1.6;
+}
+
+/* Combos */
+.combo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.combo-card{
+  background:var(--ink2);border-radius:8px;overflow:hidden;
+  border:1px solid rgba(250,243,224,.07);
+  text-align:center;transition:transform .3s,box-shadow .3s;
+}
+.combo-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.combo-card.featured{border-color:var(--gold);border-width:1.5px}
+.combo-header{padding:2rem 1.5rem 1.5rem}
+.combo-icon-row{font-size:2rem;margin-bottom:.8rem;line-height:1.6}
+.combo-name{
+  font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.05em;
+  color:var(--cream);margin-bottom:.5rem;
+}
+.combo-items{font-size:.78rem;color:rgba(250,243,224,.45);line-height:1.7;margin-bottom:1.2rem}
+.combo-price{
+  font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--gold);
+  line-height:1;margin-bottom:0.3rem;
+}
+.combo-price-note{font-size:.68rem;color:rgba(250,243,224,.35)}
+.combo-footer{padding:.8rem 1.5rem 1.5rem;border-top:1px solid rgba(250,243,224,.06)}
+.combo-save{
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--green2);margin-bottom:.8rem;display:block;
+}
+
+/* ── PRÓXIMAMENTE ── */
+#prox{background:var(--ink2)}
+.prox-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.prox-card{
+  border-radius:8px;overflow:hidden;
+  position:relative;min-height:420px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  border:1px solid rgba(250,243,224,.07);
+  cursor:pointer;transition:transform .3s,box-shadow .3s;
+}
+.prox-card:hover{transform:scale(1.02);box-shadow:0 30px 70px rgba(0,0,0,.7)}
+.prox-bg{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10rem;
+}
+.prox-bg-pizza{background:linear-gradient(160deg,rgba(184,32,0,.4) 0%,rgba(15,10,4,1) 100%)}
+.prox-bg-helado{background:linear-gradient(160deg,rgba(30,90,90,.5) 0%,rgba(15,10,4,1) 100%)}
+.prox-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(15,10,4,1) 0%,rgba(15,10,4,.7) 40%,transparent 70%);
+}
+.prox-content{position:relative;z-index:2;padding:2rem 2.5rem 2.5rem}
+.prox-soon{
+  font-size:.6rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:.6rem;
+}
+.prox-title{
+  font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:.04em;
+  color:var(--cream);line-height:1;margin-bottom:.6rem;
+}
+.prox-desc{font-size:.85rem;color:rgba(250,243,224,.6);line-height:1.7;margin-bottom:1.4rem}
+.prox-notify{margin-top:.5rem}
+
+/* ── EXPERIENCIA ── */
+#experiencia{background:var(--brown)}
+.exp-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.exp-visual{
+  background:var(--ink);border-radius:8px;padding:3rem 2.5rem;
+  display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  border:1px solid rgba(232,168,32,.15);
+  position:relative;overflow:hidden;
+}
+.exp-visual::before{
+  content:'';position:absolute;top:-50px;right:-50px;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(201,146,26,.08);
+}
+.exp-pergola{font-size:5rem;position:relative;z-index:1}
+.exp-quote{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:1.3rem;color:var(--gold-light, #E8C46A);
+  text-align:center;line-height:1.6;position:relative;z-index:1;
+}
+.exp-quote-attr{
+  font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(250,243,224,.3);position:relative;z-index:1;
+}
+.exp-text .tag-eyebrow{
+  font-size:.6rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--amber);display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;
+}
+.exp-text .tag-eyebrow::before{content:'';width:22px;height:1px;background:var(--amber)}
+.exp-h{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,5vw,3.2rem);letter-spacing:.04em;
+  color:var(--cream);line-height:1.05;margin-bottom:1rem;
+}
+.exp-h .acc{color:var(--gold)}
+.exp-p{font-size:.9rem;color:rgba(250,243,224,.6);line-height:1.85;margin-bottom:1.8rem}
+.exp-feats{display:flex;flex-direction:column;gap:1rem}
+.exp-feat{display:flex;gap:1rem;align-items:flex-start}
+.exp-feat-icon{
+  width:40px;height:40px;flex-shrink:0;border-radius:3px;
+  background:rgba(250,243,224,.06);border:1px solid rgba(250,243,224,.1);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.exp-feat-t{font-size:.85rem;font-weight:700;color:var(--cream);margin-bottom:2px}
+.exp-feat-d{font-size:.78rem;color:rgba(250,243,224,.45);line-height:1.6}
+
+/* ── TESTIMONIOS ── */
+#testimonios{background:var(--ink)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.tcard{
+  background:var(--ink2);border:1px solid rgba(250,243,224,.07);
+  border-radius:6px;padding:1.8rem;position:relative;
+  transition:transform .3s;
+}
+.tcard:hover{transform:translateY(-3px)}
+.tcard-mark{
+  position:absolute;top:1rem;right:1.4rem;
+  font-family:'Fraunces',serif;font-size:4rem;
+  color:rgba(232,168,32,.1);line-height:1;
+}
+.tstars{display:flex;gap:2px;margin-bottom:.9rem}
+.tstar{color:var(--gold);font-size:.8rem}
+.ttext{
+  font-size:.85rem;font-style:italic;line-height:1.8;
+  color:rgba(250,243,224,.65);margin-bottom:1.2rem;
+}
+.tauthor{display:flex;align-items:center;gap:.7rem}
+.tav{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;color:white;
+}
+.tname{font-size:.82rem;font-weight:700;color:var(--cream)}
+.tsrc{font-size:.68rem;color:var(--muted)}
+
+/* ── WA SECTION ── */
+#wa-section{
+  background:linear-gradient(135deg,var(--green) 0%,var(--green2) 100%);
+  text-align:center;padding:4rem 2rem;
+}
+.wa-wrap{max-width:600px;margin:0 auto}
+.wa-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,6vw,3.8rem);letter-spacing:.04em;
+  color:white;line-height:1;margin-bottom:.6rem;
+}
+.wa-sub{font-size:.95rem;color:rgba(255,255,255,.75);line-height:1.8;margin-bottom:2rem}
+.wa-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.wa-btn-main{
+  background:white;color:var(--green);
+  padding:1rem 2.2rem;font-size:.8rem;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;border-radius:2px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.wa-btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.wa-btn-sec{
+  background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3);
+  padding:1rem 2.2rem;font-size:.8rem;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;border-radius:2px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+  transition:all .2s;
+}
+.wa-btn-sec:hover{background:rgba(255,255,255,.25)}
+
+/* ── FOOTER ── */
+footer{background:#050300;padding:3.5rem 2rem 2rem}
+.footer-grid{
+  max-width:1140px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:3rem;padding-bottom:2.5rem;
+  border-bottom:1px solid rgba(250,243,224,.07);
+}
+.foot-name{
+  font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.06em;
+  color:var(--cream);margin-bottom:.3rem;
+}
+.foot-script{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:.95rem;color:var(--amber);margin-bottom:1rem;
+}
+.foot-desc{font-size:.78rem;line-height:1.8;color:rgba(250,243,224,.35);max-width:260px}
+.fcol-title{
+  font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(250,243,224,.25);margin-bottom:1rem;
+}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.flinks a{font-size:.82rem;color:rgba(250,243,224,.45);text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--gold)}
+.footer-bottom{
+  max-width:1140px;margin:2rem auto 0;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.7rem;color:rgba(250,243,224,.2);flex-wrap:wrap;gap:.5rem;
+}
+
+/* ── WA FLOAT ── */
+.wa-float{
+  position:fixed;bottom:1.8rem;right:1.8rem;z-index:600;
+  width:58px;height:58px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,.45);
+  animation:waBeat 3s ease-in-out infinite;
+  transition:transform .3s,box-shadow .3s;
+}
+.wa-float:hover{transform:scale(1.12);animation:none;box-shadow:0 8px 35px rgba(37,211,102,.65)}
+@keyframes waBeat{
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.45)}
+  50%{box-shadow:0 4px 28px rgba(37,211,102,.7),0 0 0 10px rgba(37,211,102,.07)}
+}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.rv.vis{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .fav-grid{grid-template-columns:1fr 1fr}
+  .combo-grid{grid-template-columns:1fr 1fr}
+  .exp-layout{grid-template-columns:1fr;gap:2.5rem}
+  .test-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr;gap:2rem}
+  .chara-card{grid-template-columns:1fr}
+  .salchi-layout{grid-template-columns:1fr}
+  .prox-cards{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .nlinks{display:none}
+  .nburger{display:flex}
+  .fav-grid{grid-template-columns:1fr}
+  .combo-grid{grid-template-columns:1fr}
+  .test-grid{grid-template-columns:1fr}
+  .hero-img{width:100%;opacity:.25;font-size:12rem}
+  .hero-vig{background:rgba(10,6,3,.85)}
+  .hero-content{max-width:100%;padding:0 1.5rem;padding-top:6rem}
+  .wrap{padding:3.5rem 1.2rem}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .prox-card{min-height:320px}
+}
+@media(max-width:480px){
+  .chara-prices{flex-direction:column;gap:.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nlogo" href="#hero">
+    <div class="nlogo-mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="9" width="20" height="3" rx="1" fill="#FAF3E0"/>
+        <rect x="3" y="12" width="2.5" height="9" rx="1" fill="#C4855A"/>
+        <rect x="18.5" y="12" width="2.5" height="9" rx="1" fill="#C4855A"/>
+        <ellipse cx="12" cy="7" rx="6" ry="4.5" fill="#2D5A2A"/>
+        <ellipse cx="7" cy="6.5" rx="3.5" ry="3" fill="#1A3A1A"/>
+        <ellipse cx="17" cy="6.5" rx="3.5" ry="3" fill="#1A3A1A"/>
+        <circle cx="12" cy="16" r="3.5" fill="#C4855A"/>
+        <rect x="10.5" y="12" width="3" height="3" rx=".5" fill="#7A3E18"/>
+      </svg>
+    </div>
+    <div class="nlogo-text">
+      <b>La Pérgola</b>
+      <span>Fast Food Pe · Lima, Perú</span>
+    </div>
+  </a>
+  <ul class="nlinks">
+    <li><a href="#favoritos">Favoritos</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#combos">Combos</a></li>
+    <li><a href="#prox">Próximamente</a></li>
+    <li><a href="#experiencia">La Pérgola</a></li>
+    <li><a href="https://wa.me/51941549748?text=Hola,+quiero+hacer+un+pedido" class="ncta">🛵 Pedir ahora</a></li>
+  </ul>
+  <button class="nburger" aria-label="Menú">
+    <svg width="22" height="16" viewBox="0 0 22 16" fill="none">
+      <path d="M1 1h20M1 8h20M1 15h20" stroke="#FAF3E0" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+</nav>
+
+<!-- ══ HERO — VENDE HAMBRE ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-img">
+    <span class="hero-img-emoji">🍔</span>
+  </div>
+  <div class="hero-vig"></div>
+  <div class="hero-content">
+    <div class="hero-new-badge">🔥 NUEVA · Producto estrella</div>
+    <h1 class="hero-product-name">
+      La Charapita
+      <span>POWER</span>
+    </h1>
+    <p class="hero-tagline">
+      La selva se puso entre dos panes...<br>
+      <strong>Y quedó brutal.</strong>
+    </p>
+    <div class="hero-chips">
+      <span class="hero-chip">🥩 Carne artesanal</span>
+      <span class="hero-chip">🧀 Queso derretido</span>
+      <span class="hero-chip">🥩 Cecina frita</span>
+      <span class="hero-chip">🍌 Plátano maduro</span>
+      <span class="hero-chip">🌶️ Chutney charapita</span>
+    </div>
+    <div class="hero-price-row">
+      <div class="hero-price">S/18.90</div>
+      <div class="hero-price-note">incl. papas amarillas</div>
+    </div>
+    <div class="hero-btns">
+      <a href="https://wa.me/51941549748?text=Hola,+quiero+pedir+una+Charapita+Power" class="btn btn-red" style="font-size:.78rem;padding:.9rem 2rem;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="white"><path d="M8 1C4.1 1 1 4.1 1 8c0 1.2.3 2.3.9 3.3L1 15l3.8-1A7 7 0 108 1z" stroke="white" stroke-width="1.1" fill="none"/></svg>
+        PEDIR AHORA
+      </a>
+      <a href="#menu" class="btn btn-outline" style="font-size:.78rem;padding:.9rem 2rem;">VER MENÚ COMPLETO</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll para ver más</span>
+  </div>
+</section>
+
+<!-- ══ FAVORITOS DEL BARRIO ══ -->
+<section id="favoritos" class="sec">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="sh-eyebrow">Los más pedidos</div>
+      <h2 class="sh-title">Favoritos del <span class="acc">Barrio</span></h2>
+      <p class="sh-sub">Cuando no sabes qué pedir, empieza por aquí. Estas tres no fallan.</p>
+    </div>
+    <div class="fav-grid">
+      <a href="https://wa.me/51941549748?text=Hola,+quiero+una+Charapita+Power" class="fav-card top-pick rv" style="text-decoration:none">
+        <div class="fav-card-media fc-1">
+          <span style="position:relative;z-index:1;font-size:5.5rem;">🌶️</span>
+        </div>
+        <div class="fav-rank">01</div>
+        <div class="fav-badge badge-new">⭐ NUEVA</div>
+        <div class="fav-body">
+          <div class="fav-name">La Charapita Power</div>
+          <div class="fav-desc">Cecina frita, plátano maduro y chutney de mango con charapita. La selva entera entre dos panes.</div>
+          <div class="fav-footer">
+            <div class="fav-price">S/18.90<br><sub>incl. papas</sub></div>
+            <div class="fav-order">Pedir ahora <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="https://wa.me/51941549748?text=Hola,+quiero+una+Mega+Carnívora" class="fav-card rv d1" style="text-decoration:none">
+        <div class="fav-card-media fc-2">
+          <span style="position:relative;z-index:1;font-size:5.5rem;">🥩</span>
+        </div>
+        <div class="fav-rank">02</div>
+        <div class="fav-badge badge-hot">🔥 HOT</div>
+        <div class="fav-body">
+          <div class="fav-name">Mega Carnívora</div>
+          <div class="fav-desc">Carne + pollo + tocino + chorizo + pepinillos + jamón + queso mozzarella + huevo. Si no la terminas, no mereces llamarte carnívoro.</div>
+          <div class="fav-footer">
+            <div class="fav-price">S/16.90<br><sub>incl. papas</sub></div>
+            <div class="fav-order">Pedir ahora <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          </div>
+        </div>
+      </a>
+      <a href="https://wa.me/51941549748?text=Hola,+quiero+una+La+Quesona" class="fav-card rv d2" style="text-decoration:none">
+        <div class="fav-card-media fc-3">
+          <span style="position:relative;z-index:1;font-size:5.5rem;">🧀</span>
+        </div>
+        <div class="fav-rank">03</div>
+        <div class="fav-badge badge-star">⭐ PREMIUM</div>
+        <div class="fav-body">
+          <div class="fav-name">La Quesona</div>
+          <div class="fav-desc">Triple queso: cheddar + mozzarella + edam. Con aros de cebolla empanizados. Tres quesos, cero culpa. Pura cremosidad.</div>
+          <div class="fav-footer">
+            <div class="fav-price">S/15.90<br><sub>incl. papas</sub></div>
+            <div class="fav-order">Pedir ahora <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MENÚ COMPLETO ══ -->
+<section id="menu" class="sec">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="sh-eyebrow">Carta completa</div>
+      <h2 class="sh-title">El <span class="acc">Menú</span></h2>
+      <p class="sh-sub">Todas las hamburguesas incluyen porción de papas amarillas.</p>
+    </div>
+
+    <div class="menu-tabs-bar rv">
+      <button class="mtab on" onclick="switchTab('hamburguesas',this)">🍔 Hamburguesas</button>
+      <button class="mtab" onclick="switchTab('salchi',this)">🍟 Salchipapas</button>
+      <button class="mtab" onclick="switchTab('acomp',this)">🧅 Acompañamientos</button>
+      <button class="mtab" onclick="switchTab('bebidas',this)">🥤 Bebidas</button>
+    </div>
+
+    <!-- HAMBURGUESAS -->
+    <div class="mpanel on" id="tp-hamburguesas">
+      <!-- CHARAPITA FEATURED -->
+      <div class="chara-card rv">
+        <div class="chara-visual">
+          <div class="chara-glow"></div>
+          <span style="font-size:7rem;position:relative;z-index:1;">🌶️</span>
+          <div class="chara-ingredients">
+            <span class="chara-ing">🥩 Carne artesanal</span>
+            <span class="chara-ing">🧀 Queso derretido</span>
+            <span class="chara-ing">🥩 Cecina frita</span>
+            <span class="chara-ing">🍌 Plátano maduro</span>
+            <span class="chara-ing">🌶️ Chutney mango charapita</span>
+            <span class="chara-ing">🫓 Brioche c/mantequilla</span>
+          </div>
+        </div>
+        <div class="chara-info">
+          <div class="chara-label">⭐ Producto estrella · Nueva</div>
+          <div class="chara-name">La Charapita<span>POWER</span></div>
+          <div class="chara-tagline">"La selva se puso entre dos panes... y quedó brutal."</div>
+          <div class="chara-prices">
+            <div class="chara-price-main">
+              <span class="plabel">Clásica · incl. papas</span>
+              <span class="pval">S/18.90</span>
+            </div>
+            <div class="chara-price-xl">
+              <span class="plabel">Versión XL</span>
+              <span class="pval">S/24.90</span>
+              <span class="pnote">Doble carne, doble queso,<br>extra cecina + extra chutney</span>
+            </div>
+          </div>
+          <div class="chara-btns">
+            <a href="https://wa.me/51941549748?text=Hola,+quiero+una+Charapita+Power" class="btn btn-red btn-sm">PEDIR AHORA</a>
+            <a href="https://wa.me/51941549748?text=Hola,+quiero+una+Charapita+Power+versión+XL" class="btn btn-outline btn-sm">PEDIR VERSIÓN XL</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLÁSICAS -->
+      <div style="margin-bottom:.8rem;margin-top:.5rem">
+        <div style="font-size:.62rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:.8rem;margin-bottom:1rem">
+          <span style="width:30px;height:1px;background:var(--amber);display:inline-block"></span>CLÁSICAS<span style="width:30px;height:1px;background:var(--amber);display:inline-block"></span>
+        </div>
+      </div>
+      <div class="burger-grid rv">
+        <div class="bcard">
+          <div class="bcard-thumb" style="background:linear-gradient(135deg,rgba(58,107,58,.4),rgba(15,10,4,1))">
+            <div class="bcard-ribbon rb-dark">Clásica</div>
+            <span style="font-size:4rem;position:relative;z-index:1">🥑</span>
+          </div>
+          <div class="bcard-body">
+            <div class="bcard-name">La Intocable</div>
+            <div class="bcard-tagline">Tan buena que nadie se atreve a cambiarle nada.</div>
+            <div class="bcard-desc">Pan lebens, carne jugosa, salsa madre, cebolla, tomate, lechuga fresca, palta cremosa, papas al hilo.</div>
+            <div class="bcard-foot">
+              <div class="bcard-price">S/8.50<br><sub>incl. papas</sub></div>
+              <div class="bcard-pill">Entry level</div>
+            </div>
+          </div>
+        </div>
+        <div class="bcard">
+          <div class="bcard-thumb" style="background:linear-gradient(135deg,rgba(90,60,30,.4),rgba(15,10,4,1))">
+            <div class="bcard-ribbon rb-dark">Clásica</div>
+            <span style="font-size:4rem;position:relative;z-index:1">🍔</span>
+          </div>
+          <div class="bcard-body">
+            <div class="bcard-name">La Pergolita</div>
+            <div class="bcard-tagline">La nuestra. La de casa.</div>
+            <div class="bcard-desc">Pan brioche, carne, queso cheddar, tocino crocante, lechuga, tomate, salsa de la casa.</div>
+            <div class="bcard-foot">
+              <div class="bcard-price">S/9.90<br><sub>incl. papas</sub></div>
+              <div class="bcard-pill">Signature</div>
+            </div>
+          </div>
+        </div>
+        <div class="bcard">
+          <div class="bcard-thumb" style="background:linear-gradient(135deg,rgba(150,80,30,.4),rgba(15,10,4,1))">
+            <div class="bcard-ribbon rb-dark">Tropical</div>
+            <span style="font-size:4rem;position:relative;z-index:1">🍍</span>
+          </div>
+          <div class="bcard-body">
+            <div class="bcard-name">Piña Loca</div>
+            <div class="bcard-tagline">El dulzor tropical con la esencia del barrio.</div>
+            <div class="bcard-desc">Pan lebens, carne, queso cheddar, jamón, tocino, piña, queso mozzarella, lechuga, tomate, cebolla, salsa madre.</div>
+            <div class="bcard-foot">
+              <div class="bcard-price">S/12.90<br><sub>incl. papas</sub></div>
+              <div class="bcard-pill">Tropical</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREMIUM -->
+      <div style="margin:2rem 0 1rem">
+        <div style="font-size:.62rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.8rem">
+          <span style="width:30px;height:1px;background:var(--gold);display:inline-block"></span>PREMIUM<span style="width:30px;height:1px;background:var(--gold);display:inline-block"></span>
+        </div>
+      </div>
+      <div class="burger-grid rv">
+        <div class="bcard star-card">
+          <div class="bcard-thumb" style="background:linear-gradient(135deg,rgba(160,90,40,.5),rgba(15,10,4,1))">
+            <div class="bcard-ribbon rb-gold">Más pedida</div>
+            <span style="font-size:4rem;position:relative;z-index:1">🏆</span>
+          </div>
+          <div class="bcard-body">
+            <div class="bcard-name">La Soberana Criolla</div>
+            <div class="bcard-tagline">Un reinado de sabor con corazón peruano.</div>
+            <div class="bcard-desc">Pan brioche doradito, carne bien sellada, tocino, huevo, queso mozzarella, cebolla blanca, tomate, lechuga, salsa madre, papas al hilo.</div>
+            <div class="bcard-foot">
+              <div class="bcard-price">S/13.90<br><sub>incl. papas</sub></div>
+              <div class="bcard-pill" style="color:var(--gold);background:rgba(232,168,32,.1)">Best seller</div>
+            </div>
+          </div>
+        </div>
+        <div class="bcard">
+          <div class="bcard-thumb" style="background:linear-gradient(135deg,rgba(50,90,50,.4),rgba(15,10,4,1))">
+            <div class="bcard-ribbon rb-dark">Light</div>
+            <span style="font-size:4rem;position:relative;z-index:1">🐔</span>
+          </div>
+          <div class="bcard-body">
+            <div class="bcard-name">La Lebens Queen</div>
+            <div class="bcard-tagline">Reina ligera, sabrosa y con actitud.</div>
+            <div class="bcard-desc">Pan Lebens, pollo, huevo, queso cheddar o mozzarella, tomate, cebolla blanca, lechuga, palta, papas al hilo y salsa madre.</div>
+            <div class="bcard-foot">
+              <div class="bcard-price">S/10.90<br><sub>incl. papas</sub></div>
+              <div class="bcard-pill">Pollo</div>
+            </div>
+          </div>
+        </div>
+        <div class="bcard star-card">
+          <div class="bcard-thumb" style="background:linear-gradient(135deg,rgba(201,146,26,.35),rgba(15,10,4,1))">
+            <div class="bcard-ribbon rb-gold">Triple queso</div>
+            <span style="font-size:4rem;position:relative;z-index:1">🧀</span>
+          </div>
+          <div class="bcard-body">
+            <div class="bcard-name">La Quesona</div>
+            <div class="bcard-tagline">Tres quesos, cero culpa. Pura cremosidad.</div>
+            <div class="bcard-desc">Pan brioche, carne, queso cheddar, tocino, mozzarella, jamón, aros de cebolla empanizados, queso edam, tomate, lechuga, salsa madre.</div>
+            <div class="bcard-foot">
+              <div class="bcard-price">S/15.90<br><sub>incl. papas</sub></div>
+              <div class="bcard-pill" style="color:var(--gold);background:rgba(232,168,32,.1)">Premium</div>
+            </div>
+          </div>
+        </div>
+        <div class="bcard star-card">
+          <div class="bcard-thumb" style="background:linear-gradient(135deg,rgba(184,32,0,.4),rgba(15,10,4,1))">
+            <div class="bcard-ribbon rb-red">Mega</div>
+            <span style="font-size:4rem;position:relative;z-index:1">🥩</span>
+          </div>
+          <div class="bcard-body">
+            <div class="bcard-name">Mega Carnívora</div>
+            <div class="bcard-tagline">Si no la terminas, no mereces llamarte carnívoro.</div>
+            <div class="bcard-desc">Pan brioche, carne + pollo + tocino + chorizo + pepinillos + jamón + queso mozzarella + huevo + papas al hilo, lechuga, tomate y salsa madre.</div>
+            <div class="bcard-foot">
+              <div class="bcard-price">S/16.90<br><sub>incl. papas</sub></div>
+              <div class="bcard-pill" style="color:var(--red);background:rgba(184,32,0,.1)">Épica</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="menu-foot-note">✦ Todas las hamburguesas incluyen <strong>porción de papas amarillas</strong> · Carne <strong>100% artesanal</strong> ✦</p>
+    </div>
+
+    <!-- SALCHIPAPAS -->
+    <div class="mpanel" id="tp-salchi">
+      <div class="salchi-layout rv">
+        <div class="salchi-main-card">
+          <div class="salchi-header">🍟</div>
+          <div class="salchi-body">
+            <div class="salchi-title">Salchipapas</div>
+            <div class="salchi-sub">Ármala como tú quieras</div>
+            <div class="salchi-desc">Papas fritas crocantes con salchicha, aderezos y los toppings que tú elijas. La clásica del barrio, elevada.</div>
+            <div class="salchi-base-price">
+              <span class="bp-label">Precio base · Clásica</span>
+              <span class="bp-val">S/8.00</span>
+            </div>
+            <a href="https://wa.me/51941549748?text=Hola,+quiero+una+Salchipapa+y+me+gustaría+personalizarla" class="btn btn-gold" style="width:100%;justify-content:center">PEDIR Y PERSONALIZAR</a>
+          </div>
+        </div>
+        <div class="extras-panel">
+          <div class="extras-title">Agrega tus favoritos</div>
+          <div class="extras-sub">Toppings extra · Selecciona los que quieras</div>
+          <div class="extras-grid">
+            <div class="extra-row"><div class="extra-left"><span class="extra-emoji">🥚</span> Huevo</div><div class="extra-price">+S/2</div></div>
+            <div class="extra-row"><div class="extra-left"><span class="extra-emoji">🥓</span> Tocino</div><div class="extra-price">+S/2</div></div>
+            <div class="extra-row"><div class="extra-left"><span class="extra-emoji">🧀</span> Queso cheddar</div><div class="extra-price">+S/2</div></div>
+            <div class="extra-row"><div class="extra-left"><span class="extra-emoji">🧀</span> Queso mozzarella</div><div class="extra-price">+S/2</div></div>
+            <div class="extra-row"><div class="extra-left"><span class="extra-emoji">🌭</span> Chorizo</div><div class="extra-price">+S/3</div></div>
+            <div class="extra-row"><div class="extra-left"><span class="extra-emoji">🌭</span> Frankfurter</div><div class="extra-price">+S/4</div></div>
+            <div class="extra-row"><div class="extra-left"><span class="extra-emoji">🥩</span> Carne</div><div class="extra-price">+S/4</div></div>
+            <div class="extra-row"><div class="extra-left"><span class="extra-emoji">🧅</span> Aros de cebolla</div><div class="extra-price">+S/3.90</div></div>
+          </div>
+          <div class="salchi-note">💬 Escríbenos por WhatsApp y cuéntanos cómo la quieres. La armamos tal cual.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACOMPAÑAMIENTOS -->
+    <div class="mpanel" id="tp-acomp">
+      <div class="burger-grid rv">
+        <div class="bcard">
+          <div class="bcard-thumb" style="background:linear-gradient(135deg,rgba(201,146,26,.35),rgba(15,10,4,1))">
+            <span style="font-size:4rem;position:relative;z-index:1">🍟</span>
+          </div>
+          <div class="bcard-body">
+            <div class="bcard-name">Papas clásicas</div>
+            <div class="bcard-desc">Crocantes y doradas. El clásico que nunca falla.</div>
+            <div class="bcard-foot"><div class="bcard-price">S/4.50</div><div class="bcard-pill">Clásico</div></div>
+          </div>
+        </div>
+        <div class="bcard">
+          <div class="bcard-thumb" style="background:linear-gradient(135deg,rgba(150,90,30,.4),rgba(15,10,4,1))">
+            <span style="font-size:4rem;position:relative;z-index:1">🍟</span>
+          </div>
+          <div class="bcard-body">
+            <div class="bcard-name">Papas al hilo</div>
+            <div class="bcard-desc">Finitas y crocantes. Ideales para snackear.</div>
+            <div class="bcard-foot"><div class="bcard-price">S/5.50</div><div class="bcard-pill">Especial</div></div>
+          </div>
+        </div>
+        <div class="bcard">
+          <div class="bcard-thumb" style="background:linear-gradient(135deg,rgba(160,80,30,.4),rgba(15,10,4,1))">
+            <span style="font-size:4rem;position:relative;z-index:1">🧅</span>
+          </div>
+          <div class="bcard-body">
+            <div class="bcard-name">Aros de cebolla</div>
+            <div class="bcard-desc">Empanizados y dorados. Crunch nivel élite.</div>
+            <div class="bcard-foot"><div class="bcard-price">S/5.50</div><div class="bcard-pill">Premium</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEBIDAS -->
+    <div class="mpanel" id="tp-bebidas">
+      <div class="burger-grid rv">
+        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Inka Kola</div><div class="bcard-desc">La bebida del Perú. Refrescante y golden.</div><div class="bcard-foot"><div class="bcard-price">S/3.50</div><div class="bcard-pill">Gaseosa</div></div></div></div>
+        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Coca Kola</div><div class="bcard-desc">El clásico que siempre acompaña.</div><div class="bcard-foot"><div class="bcard-price">S/3.50</div><div class="bcard-pill">Gaseosa</div></div></div></div>
+        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Sporade</div><div class="bcard-desc">Hidratante para los valientes.</div><div class="bcard-foot"><div class="bcard-price">S/3.00</div><div class="bcard-pill">Isotónica</div></div></div></div>
+        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Café</div><div class="bcard-desc">Para comenzar bien o cerrar fuerte.</div><div class="bcard-foot"><div class="bcard-price">S/3.00</div><div class="bcard-pill">Caliente</div></div></div></div>
+        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Té · Manzanilla · Anís</div><div class="bcard-desc">Infusiones calientes para cerrar con calma.</div><div class="bcard-foot"><div class="bcard-price">S/2.50</div><div class="bcard-pill">Infusión</div></div></div></div>
+        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Agua</div><div class="bcard-desc">Natural. Esencial. Necesaria.</div><div class="bcard-foot"><div class="bcard-price">S/2.00</div><div class="bcard-pill">Natural</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMBOS ══ -->
+<section id="combos" class="sec" style="background:var(--ink2)">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="sh-eyebrow">Mejor precio</div>
+      <h2 class="sh-title">Nuestros <span class="acc">Combos</span></h2>
+      <p class="sh-sub">Más hamburguesa, más papas, más gaseosa. Más felicidad por menos.</p>
+    </div>
+    <div class="combo-grid">
+      <div class="combo-card rv">
+        <div class="combo-header">
+          <div class="combo-icon-row">🍔<br>🍟 🥤</div>
+          <div class="combo-name">Universitario</div>
+          <div class="combo-items">1 hamburguesa<br>+ papas amarillas<br>+ 1 gaseosa</div>
+          <div class="combo-price">S/14.90</div>
+          <div class="combo-price-note">vs. S/17+ por separado</div>
+        </div>
+        <div class="combo-footer">
+          <span class="combo-save">🟢 Ahorras hasta S/2.50</span>
+          <a href="https://wa.me/51941549748?text=Hola,+quiero+el+Combo+Universitario" class="btn btn-outline btn-sm" style="width:100%;justify-content:center">PEDIR COMBO</a>
+        </div>
+      </div>
+      <div class="combo-card featured rv d1">
+        <div style="height:3px;background:linear-gradient(90deg,var(--amber),var(--gold),var(--amber))"></div>
+        <div class="combo-header">
+          <div class="combo-icon-row">🍔🍔<br>🍟🍟 🥤🥤</div>
+          <div class="combo-name">Pareja</div>
+          <div class="combo-items">2 hamburguesas<br>+ 2 papas amarillas<br>+ 2 gaseosas</div>
+          <div class="combo-price">S/29.90</div>
+          <div class="combo-price-note">vs. S/34+ por separado</div>
+        </div>
+        <div class="combo-footer">
+          <span class="combo-save">🟢 Ahorras hasta S/4.50</span>
+          <a href="https://wa.me/51941549748?text=Hola,+quiero+el+Combo+Pareja" class="btn btn-gold btn-sm" style="width:100%;justify-content:center">PEDIR COMBO</a>
+        </div>
+      </div>
+      <div class="combo-card rv d2">
+        <div class="combo-header">
+          <div class="combo-icon-row">🍔🍔🍔🍔<br>🍟🍟🍟🍟 🥤🥤🥤🥤</div>
+          <div class="combo-name">Familiar</div>
+          <div class="combo-items">4 hamburguesas<br>+ 4 papas amarillas<br>+ 4 gaseosas</div>
+          <div class="combo-price">S/59.90</div>
+          <div class="combo-price-note">vs. S/68+ por separado</div>
+        </div>
+        <div class="combo-footer">
+          <span class="combo-save">🟢 Ahorras hasta S/8+</span>
+          <a href="https://wa.me/51941549748?text=Hola,+quiero+el+Combo+Familiar" class="btn btn-outline btn-sm" style="width:100%;justify-content:center">PEDIR COMBO</a>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:1.8rem;font-size:.78rem;color:rgba(250,243,224,.3);font-style:italic">
+      * Combos sujetos a disponibilidad. Escríbenos para personalizar tu combo. Horario: Lunes a Domingo 12:00 m. — 11:30 p.m.
+    </p>
+  </div>
+</section>
+
+<!-- ══ PRÓXIMAMENTE ══ -->
+<section id="prox" class="sec">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="sh-eyebrow">En camino</div>
+      <h2 class="sh-title">Próximamente <span class="acc">en La Pérgola</span></h2>
+      <p class="sh-sub">Lo mejor siempre está por venir. Sé el primero en saberlo.</p>
+    </div>
+    <div class="prox-cards rv">
+      <div class="prox-card">
+        <div class="prox-bg prox-bg-pizza">
+          <span style="position:relative;z-index:1">🍕</span>
+        </div>
+        <div class="prox-overlay"></div>
+        <div class="prox-content">
+          <div class="prox-soon">Próximamente</div>
+          <div class="prox-title">Pizzas<br>Artesanales</div>
+          <div class="prox-desc">Del horno directo a tu corazón. Las mismas manos artesanales que dan vida a nuestras hamburguesas, ahora en masa hecha en casa con ingredientes frescos y el alma de La Pérgola.</div>
+          <a href="https://wa.me/51941549748?text=Hola,+quiero+que+me+avisen+cuando+haya+pizzas+en+La+Pérgola" class="btn btn-outline btn-sm prox-notify">🔔 Notifícame cuando lleguen</a>
+        </div>
+      </div>
+      <div class="prox-card">
+        <div class="prox-bg prox-bg-helado">
+          <span style="position:relative;z-index:1">🍦</span>
+        </div>
+        <div class="prox-overlay"></div>
+        <div class="prox-content">
+          <div class="prox-soon">Próximamente</div>
+          <div class="prox-title">Helados<br>Artesanales</div>
+          <div class="prox-desc">El cierre perfecto para tu visita. Helados preparados artesanalmente con sabores únicos e ingredientes naturales. El toque dulce que le faltaba a La Pérgola.</div>
+          <a href="https://wa.me/51941549748?text=Hola,+quiero+que+me+avisen+cuando+haya+helados+artesanales+en+La+Pérgola" class="btn btn-outline btn-sm prox-notify">🔔 Notifícame cuando lleguen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPERIENCIA LA PÉRGOLA ══ -->
+<section id="experiencia" class="sec">
+  <div class="wrap">
+    <div class="exp-layout">
+      <div class="exp-visual rv">
+        <div class="exp-pergola">🏡</div>
+        <div class="exp-quote">"Aquí el ambiente de madera y el sabor artesanal se juntan para crear algo que no encuentras en ningún otro lugar."</div>
+        <div class="exp-quote-attr">— La Pérgola Fast Food Pe</div>
+      </div>
+      <div class="exp-text rv d2">
+        <div class="tag-eyebrow">El ambiente</div>
+        <h2 class="exp-h">La Pérgola es más que<br>una <span class="acc">hamburguesa</span></h2>
+        <p class="exp-p">La Pérgola Fast Food Pe nació con un propósito claro: crear hamburguesas artesanales que saben como las hace alguien que te quiere bien, bajo el techo de madera de nuestra pérgola. Un espacio donde el sabor, la familia y la autenticidad peruana se encuentran.</p>
+        <div class="exp-feats">
+          <div class="exp-feat">
+            <div class="exp-feat-icon">🪵</div>
+            <div><div class="exp-feat-t">Pérgola de madera auténtica</div><div class="exp-feat-d">Nuestra estructura de madera define el alma del local. Un ambiente rústico y acogedor.</div></div>
+          </div>
+          <div class="exp-feat">
+            <div class="exp-feat-icon">👨‍🍳</div>
+            <div><div class="exp-feat-t">Carne 100% artesanal</div><div class="exp-feat-d">Molida y preparada a mano al momento de tu pedido. Sin conservantes ni procesar.</div></div>
+          </div>
+          <div class="exp-feat">
+            <div class="exp-feat-icon">🏡</div>
+            <div><div class="exp-feat-t">Ambiente familiar</div><div class="exp-feat-d">Como en casa, pero mejor. Un espacio donde todos se sienten bienvenidos.</div></div>
+          </div>
+          <div class="exp-feat">
+            <div class="exp-feat-icon">🛵</div>
+            <div><div class="exp-feat-t">Delivery rápido y seguro</div><div class="exp-feat-d">También llevamos La Pérgola a tu puerta. Pedidos por WhatsApp.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIOS ══ -->
+<section id="testimonios" class="sec" style="background:var(--ink2)">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="sh-eyebrow">Lo que dicen</div>
+      <h2 class="sh-title">El barrio <span class="acc">habla</span></h2>
+    </div>
+    <div class="test-grid">
+      <div class="tcard rv">
+        <div class="tcard-mark">"</div>
+        <div class="tstars"><span class="tstar">★</span><span class="tstar">★</span><span class="tstar">★</span><span class="tstar">★</span><span class="tstar">★</span></div>
+        <p class="ttext">"La Charapita Power es una locura. El chutney de mango con charapita es algo que no había probado antes en una hamburguesa. Volvería solo por eso."</p>
+        <div class="tauthor"><div class="tav" style="background:var(--red)">CR</div><div><div class="tname">Carlos R.</div><div class="tsrc">Primera visita, cliente fijo ahora</div></div></div>
+      </div>
+      <div class="tcard rv d1">
+        <div class="tcard-mark">"</div>
+        <div class="tstars"><span class="tstar">★</span><span class="tstar">★</span><span class="tstar">★</span><span class="tstar">★</span><span class="tstar">★</span></div>
+        <p class="ttext">"La Mega Carnívora es un desafío que vale cada bocado. La carne artesanal se nota desde el primero hasta el último mordisco. La Pérgola no decepciona."</p>
+        <div class="tauthor"><div class="tav" style="background:var(--wood)">MR</div><div><div class="tname">María R.</div><div class="tsrc">Cliente frecuente</div></div></div>
+      </div>
+      <div class="tcard rv d2">
+        <div class="tcard-mark">"</div>
+        <div class="tstars"><span class="tstar">★</span><span class="tstar">★</span><span class="tstar">★</span><span class="tstar">★</span><span class="tstar">★</span></div>
+        <p class="ttext">"El Combo Familiar para una noche en casa fue un éxito total. Todo llegó caliente, abundante y con ese sabor que te hace pedir de nuevo al día siguiente."</p>
+        <div class="tauthor"><div class="tav" style="background:var(--green2)">JP</div><div><div class="tname">Jorge P.</div><div class="tsrc">Pedido por delivery</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHATSAPP CTA ══ -->
+<section id="wa-section">
+  <div class="wa-wrap">
+    <div class="wa-title rv">¿Tienes hambre?<br>Escríbenos ya.</div>
+    <p class="wa-sub rv d1">Tu hamburguesa perfecta está a un mensaje de distancia. Delivery rápido y seguro. Lunes a Domingo 12:00 m. — 11:30 p.m.</p>
+    <div class="wa-btns rv d2">
+      <a href="https://wa.me/51941549748?text=Hola,+quiero+hacer+un+pedido+en+La+Pérgola" class="wa-btn-main" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="#1A3A1A"><path d="M10 1C5.03 1 1 5.03 1 10c0 1.59.42 3.08 1.14 4.38L1 19l4.69-1.15A8.97 8.97 0 0010 19c4.97 0 9-4.03 9-9s-4.03-9-9-9zm4.48 12.52c-.2.55-1.14 1.05-1.57 1.09-.4.04-.77.18-2.6-.54-2.41-.96-3.97-3.39-4.09-3.55-.12-.16-.96-1.28-.96-2.44s.62-1.73.84-1.97c.22-.24.48-.3.64-.3l.46.01c.15 0 .35-.06.55.42.2.5.68 1.66.74 1.78.06.12.1.26.02.42-.08.16-.12.26-.24.4-.12.14-.25.31-.36.42-.12.12-.24.25-.1.49.14.24.62.96 1.33 1.55.92.78 1.69 1.02 1.93 1.14.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.14 1.13z"/></svg>
+        PEDIR AL 941 549 748
+      </a>
+      <a href="https://wa.me/51921679530?text=Hola,+quiero+hacer+un+pedido+en+La+Pérgola" class="wa-btn-sec" target="_blank" rel="noopener">
+        PEDIR AL 921 679 530
+      </a>
+    </div>
+    <div style="margin-top:1.5rem;font-size:.72rem;color:rgba(255,255,255,.45);letter-spacing:.08em">
+      También aceptamos Yape · Facebook: La Pérgola · Instagram: @lapergolaff
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="foot-name">La Pérgola</div>
+      <div class="foot-script">"Como en casa, pero mejor."</div>
+      <p class="foot-desc">Restaurante familiar en Lima, Perú. Hamburguesas artesanales con sabor de barrio bajo el techo de madera de nuestra pérgola. Delivery rápido y seguro.</p>
+    </div>
+    <div>
+      <div class="fcol-title">Menú</div>
+      <ul class="flinks">
+        <li><a href="#favoritos">Favoritos del barrio</a></li>
+        <li><a href="#menu">Hamburguesas</a></li>
+        <li><a href="#menu" onclick="switchTab('salchi',document.querySelector('.mtab:nth-child(2)'))">Salchipapas</a></li>
+        <li><a href="#combos">Combos</a></li>
+        <li><a href="#prox">Próximamente</a></li>
+        <li><a href="#experiencia">La Pérgola</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fcol-title">Contacto</div>
+      <ul class="flinks">
+        <li><a href="https://wa.me/51941549748">📱 941 549 748</a></li>
+        <li><a href="https://wa.me/51921679530">📱 921 679 530</a></li>
+        <li><a href="https://facebook.com/LAPERGOLA">La Pérgola · Facebook</a></li>
+        <li><a href="https://instagram.com/lapergolaff">@lapergolaff · Instagram</a></li>
+        <li><a href="#">Lun–Dom: 12:00 — 11:30 pm</a></li>
+        <li><a href="#">Yape disponible</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 La Pérgola Fast Food Pe · Lima, Perú</span>
+    <span>Hecho con ❤ en Perú · Sabor que conquista</span>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/51941549748?text=Hola,+quiero+hacer+un+pedido" class="wa-float" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 28 28" fill="white">
+    <path d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 2.22.59 4.31 1.6 6.13L1.5 26.5l6.51-1.61A12.44 12.44 0 0014 26.5c6.9 0 12.5-5.6 12.5-12.5S20.9 1.5 14 1.5zm6.27 17.53c-.27.77-1.6 1.47-2.2 1.53-.56.06-1.08.25-3.63-.76-2.8-1.07-4.64-3.86-4.78-4.04-.14-.18-1.16-1.55-1.16-2.96s.75-2.1 1.02-2.39c.27-.29.59-.36.79-.36l.55.01c.17 0 .42-.07.66.51.24.6.82 2.01.89 2.16.07.15.12.32.02.51-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.75 1.24 1.61 2.01 1.11.94 2.04 1.23 2.33 1.37.29.14.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.14.26.1 1.69.8 1.99.94.29.14.49.21.56.33.08.12.08.71-.19 1.38z"/>
+  </svg>
+</a>
+
+<script>
+// Nav solid on scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+
+// Menu tabs
+function switchTab(id,btn){
+  document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('tp-'+id).classList.add('on');
+  btn.classList.add('on');
+  setTimeout(checkRv,60);
+}
+
+// Reveal on scroll
+function checkRv(){
+  document.querySelectorAll('.rv:not(.vis)').forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight*.92)el.classList.add('vis');
+  });
+}
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+window.addEventListener('scroll',checkRv,{passive:true});
+checkRv();
+
+// Smooth scroll with nav offset
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-68,behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
