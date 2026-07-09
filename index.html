@@ -72,6 +72,7 @@ img{max-width:100%}
   min-height:100vh;position:relative;
   display:flex;align-items:center;
   overflow:hidden;
+  padding-top:34px;
 }
 .hero-bg{
   position:absolute;inset:0;
@@ -656,6 +657,271 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
   font-size:.7rem;color:rgba(250,243,224,.2);flex-wrap:wrap;gap:.5rem;
 }
 
+/* ══════════════ CARRITO SYSTEM ══════════════ */
+
+/* Status bar — horario + tiempo de espera */
+#status-bar{
+  position:fixed;top:62px;left:0;right:0;z-index:400;
+  background:var(--green2);
+  display:flex;align-items:center;justify-content:center;gap:1.5rem;
+  padding:.45rem 1rem;font-size:.72rem;font-weight:700;
+  color:white;flex-wrap:wrap;text-align:center;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  transition:transform .3s, top .35s;
+}
+#status-bar.closed{background:var(--red)}
+#status-bar .sb-item{display:flex;align-items:center;gap:.4rem}
+#status-bar .sb-dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:sbPulse 2s ease-in-out infinite}
+@keyframes sbPulse{0%,100%{opacity:1}50%{opacity:.3}}
+#status-bar.hide{transform:translateY(-100%)}
+
+/* Botón añadir on product cards */
+.add-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--red);color:white;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.5rem 1rem;border-radius:2px;
+  transition:background .2s,transform .2s;
+}
+.add-btn:hover{background:var(--red2);transform:translateY(-1px)}
+.add-btn.added{background:var(--green2)}
+.add-btn-gold{background:var(--gold);color:var(--ink)}
+.add-btn-gold:hover{background:#F5C040}
+
+/* Floating cart button */
+#cart-float{
+  position:fixed;bottom:1.8rem;right:5.6rem;z-index:600;
+  background:var(--gold);color:var(--ink);
+  display:none;align-items:center;gap:.55rem;
+  padding:.85rem 1.3rem;border-radius:50px;
+  font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.03em;
+  cursor:pointer;box-shadow:0 6px 24px rgba(232,168,32,.4);
+  transition:transform .25s,box-shadow .25s;
+  border:none;
+}
+#cart-float:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(232,168,32,.55)}
+#cart-float .cart-badge{
+  background:var(--red);color:white;
+  width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:700;
+}
+@keyframes cartBounceIn{
+  0%{transform:scale(0) translateY(20px);opacity:0}
+  60%{transform:scale(1.1) translateY(-4px);opacity:1}
+  100%{transform:scale(1) translateY(0)}
+}
+#cart-float.show{display:flex;animation:cartBounceIn .4s ease}
+
+/* Combo progress nudge — floating alert */
+#combo-nudge{
+  position:fixed;bottom:6.4rem;right:1.8rem;z-index:599;
+  max-width:280px;
+  background:var(--ink2);border:1px solid var(--gold);
+  border-radius:8px;padding:.9rem 1.1rem;
+  display:none;
+  box-shadow:0 10px 40px rgba(0,0,0,.5);
+  animation:nudgeIn .4s ease;
+}
+#combo-nudge.show{display:block}
+@keyframes nudgeIn{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.nudge-close{
+  position:absolute;top:.4rem;right:.5rem;
+  background:none;border:none;color:rgba(250,243,224,.4);
+  cursor:pointer;font-size:.9rem;padding:.2rem;line-height:1;
+}
+.nudge-icon{font-size:1.3rem;margin-bottom:.3rem}
+.nudge-text{font-size:.76rem;color:rgba(250,243,224,.8);line-height:1.5}
+.nudge-text strong{color:var(--gold)}
+.nudge-bar-track{
+  width:100%;height:4px;background:rgba(250,243,224,.1);
+  border-radius:2px;margin-top:.6rem;overflow:hidden;
+}
+.nudge-bar-fill{
+  height:100%;background:linear-gradient(90deg,var(--amber),var(--gold));
+  border-radius:2px;transition:width .5s ease;
+}
+
+/* ── MODAL OVERLAY (shared) ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(5,3,0,.85);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;
+  padding:1.2rem;opacity:0;transition:opacity .25s;
+}
+.modal-overlay.open{display:flex}
+.modal-overlay.vis{opacity:1}
+.modal-box{
+  background:var(--ink2);border:1px solid rgba(232,168,32,.2);
+  border-radius:10px;width:100%;max-width:460px;
+  max-height:88vh;overflow-y:auto;
+  transform:translateY(20px) scale(.97);transition:transform .25s;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+}
+.modal-overlay.vis .modal-box{transform:translateY(0) scale(1)}
+.modal-box::-webkit-scrollbar{width:5px}
+.modal-box::-webkit-scrollbar-thumb{background:var(--wood);border-radius:3px}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 1.6rem 1rem;
+  border-bottom:1px solid rgba(250,243,224,.07);
+}
+.modal-title{
+  font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.04em;color:var(--cream);
+}
+.modal-close{
+  background:rgba(250,243,224,.06);border:none;color:var(--cream);
+  width:30px;height:30px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  transition:background .2s;
+}
+.modal-close:hover{background:rgba(232,168,32,.2)}
+.modal-body{padding:1.4rem 1.6rem}
+
+/* ── CART MODAL ── */
+.cart-items{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}
+.cart-empty{
+  text-align:center;padding:2.5rem 1rem;color:rgba(250,243,224,.35);
+}
+.cart-empty-icon{font-size:2.8rem;margin-bottom:.8rem;display:block;opacity:.5}
+.cart-item{
+  display:flex;align-items:center;justify-content:space-between;gap:.7rem;
+  padding:.7rem .9rem;background:rgba(250,243,224,.03);
+  border-radius:5px;border:1px solid rgba(250,243,224,.05);
+}
+.ci-name{font-size:.82rem;color:var(--cream);line-height:1.4}
+.ci-price{font-family:'Bebas Neue',sans-serif;font-size:.95rem;color:var(--gold);white-space:nowrap}
+.ci-remove{
+  background:none;border:none;color:rgba(184,32,0,.7);cursor:pointer;
+  font-size:1rem;padding:.2rem .3rem;line-height:1;flex-shrink:0;
+  transition:color .2s;
+}
+.ci-remove:hover{color:var(--red2)}
+
+.cart-summary{
+  border-top:1px dashed rgba(250,243,224,.15);
+  padding-top:1rem;margin-top:.5rem;
+}
+.cs-row{display:flex;justify-content:space-between;font-size:.85rem;color:rgba(250,243,224,.6);margin-bottom:.4rem}
+.cs-row.discount{color:var(--green2);font-weight:700}
+.cs-row.discount span:last-child{color:#5FCB5A}
+.cs-total{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-top:.7rem;padding-top:.7rem;
+  border-top:1px solid rgba(250,243,224,.1);
+}
+.cs-total-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cream)}
+.cs-total-val{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold)}
+
+.combo-banner{
+  background:linear-gradient(135deg,rgba(45,90,42,.25),rgba(45,90,42,.08));
+  border:1px solid rgba(45,90,42,.5);border-radius:6px;
+  padding:.7rem .9rem;margin-bottom:1rem;
+  display:flex;align-items:center;gap:.6rem;
+  font-size:.8rem;color:#7FD978;font-weight:700;
+}
+
+/* Checkout form */
+.form-group{margin-bottom:1.1rem}
+.form-label{
+  display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:.45rem;
+}
+.form-input,.form-select{
+  width:100%;padding:.7rem .85rem;
+  background:rgba(250,243,224,.04);
+  border:1px solid rgba(250,243,224,.12);
+  border-radius:4px;color:var(--cream);
+  font-family:'DM Sans',sans-serif;font-size:.85rem;
+  transition:border-color .2s;
+}
+.form-input:focus,.form-select:focus{outline:none;border-color:var(--gold)}
+.form-input::placeholder{color:rgba(250,243,224,.25)}
+.radio-group{display:flex;flex-direction:column;gap:.5rem}
+.radio-opt{
+  display:flex;align-items:center;gap:.6rem;
+  padding:.65rem .85rem;background:rgba(250,243,224,.03);
+  border:1px solid rgba(250,243,224,.1);border-radius:4px;
+  cursor:pointer;transition:border-color .2s,background .2s;
+  font-size:.82rem;color:rgba(250,243,224,.8);
+}
+.radio-opt:hover{border-color:rgba(232,168,32,.3)}
+.radio-opt input{accent-color:var(--gold)}
+.radio-opt.checked{border-color:var(--gold);background:rgba(232,168,32,.06)}
+
+.qr-zone{
+  margin-top:.8rem;padding:1.2rem;text-align:center;
+  background:rgba(250,243,224,.03);border-radius:6px;
+  border:1px dashed rgba(232,168,32,.3);
+  display:none;
+}
+.qr-zone.show{display:block}
+.qr-box{
+  width:130px;height:130px;margin:0 auto .7rem;
+  background:white;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;color:var(--ink);
+}
+.qr-label{font-size:.74rem;color:rgba(250,243,224,.55);line-height:1.5}
+.qr-label strong{color:var(--gold)}
+
+.submit-wa-btn{
+  width:100%;background:#25D366;color:white;border:none;cursor:pointer;
+  padding:1rem;border-radius:5px;font-family:'DM Sans',sans-serif;
+  font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  margin-top:.5rem;transition:background .2s,transform .2s;
+}
+.submit-wa-btn:hover{background:#1FAE56;transform:translateY(-1px)}
+.submit-wa-btn:disabled{background:rgba(250,243,224,.1);color:rgba(250,243,224,.3);cursor:not-allowed;transform:none}
+
+/* ── SALCHIPAPA CONFIGURATOR MODAL ── */
+.salchi-modal-price{
+  font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--gold);
+  text-align:center;margin-bottom:.3rem;
+}
+.salchi-modal-base{text-align:center;font-size:.72rem;color:rgba(250,243,224,.4);margin-bottom:1.2rem}
+.topping-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.7rem .9rem;margin-bottom:.5rem;
+  background:rgba(250,243,224,.03);border:1px solid rgba(250,243,224,.07);
+  border-radius:5px;cursor:pointer;transition:all .2s;
+}
+.topping-row:hover{border-color:rgba(232,168,32,.25)}
+.topping-row.on{border-color:var(--gold);background:rgba(232,168,32,.08)}
+.topping-left{display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--cream)}
+.topping-check{
+  width:18px;height:18px;border-radius:4px;border:1.5px solid rgba(250,243,224,.3);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all .2s;
+}
+.topping-row.on .topping-check{background:var(--gold);border-color:var(--gold)}
+.topping-price{font-family:'Bebas Neue',sans-serif;color:var(--amber);font-size:.95rem}
+
+/* Charapita size selector */
+.size-toggle{display:flex;gap:.6rem;margin-bottom:1.2rem}
+.size-opt{
+  flex:1;padding:.8rem;text-align:center;cursor:pointer;
+  background:rgba(250,243,224,.03);border:1.5px solid rgba(250,243,224,.1);
+  border-radius:5px;transition:all .2s;
+}
+.size-opt.on{border-color:var(--gold);background:rgba(232,168,32,.08)}
+.size-opt-label{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--cream)}
+.size-opt-price{font-size:.72rem;color:var(--gold);margin-top:.15rem}
+
+.toast{
+  position:fixed;bottom:1.8rem;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--green2);color:white;
+  padding:.8rem 1.4rem;border-radius:50px;
+  font-size:.82rem;font-weight:700;
+  display:flex;align-items:center;gap:.6rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  z-index:700;opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
 /* ── WA FLOAT ── */
 .wa-float{
   position:fixed;bottom:1.8rem;right:1.8rem;z-index:600;
@@ -703,6 +969,10 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
 }
 @media(max-width:480px){
   .chara-prices{flex-direction:column;gap:.8rem}
+  #cart-float{right:1.8rem;bottom:6.2rem;font-size:.95rem;padding:.7rem 1.1rem}
+  .wa-float{bottom:1.6rem}
+  #combo-nudge{right:1.2rem;left:1.2rem;max-width:none;bottom:10.5rem}
+  #status-bar{font-size:.62rem;gap:.8rem;padding:.4rem .6rem}
 }
 </style>
 </head>
@@ -743,6 +1013,12 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
   </button>
 </nav>
 
+<!-- ══ STATUS BAR: horario + tiempo de espera (dinámico) ══ -->
+<div id="status-bar">
+  <span class="sb-item"><span class="sb-dot"></span><span id="sb-open-text">Verificando horario...</span></span>
+  <span class="sb-item" id="sb-wait-wrap">⏱️ Tiempo de preparación: <strong id="sb-wait">15–20 min</strong></span>
+</div>
+
 <!-- ══ HERO — VENDE HAMBRE ══ -->
 <section id="hero">
   <div class="hero-bg"></div>
@@ -773,10 +1049,10 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
       <div class="hero-price-note">incl. papas amarillas</div>
     </div>
     <div class="hero-btns">
-      <a href="https://wa.me/51941549748?text=Hola,+quiero+pedir+una+Charapita+Power" class="btn btn-red" style="font-size:.78rem;padding:.9rem 2rem;">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="white"><path d="M8 1C4.1 1 1 4.1 1 8c0 1.2.3 2.3.9 3.3L1 15l3.8-1A7 7 0 108 1z" stroke="white" stroke-width="1.1" fill="none"/></svg>
+      <button class="btn btn-red" style="font-size:.78rem;padding:.9rem 2rem;" onclick="addToCart('La Charapita Power (Clásica)',18.90,'hamburguesa');showToast('¡Charapita Power añadida! 🌶️')">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="white"><path d="M3 3h1.5l1.2 7.2a1.5 1.5 0 001.5 1.3h5.6a1.5 1.5 0 001.5-1.2L15 6H5" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="14" r="1" fill="white"/><circle cx="12" cy="14" r="1" fill="white"/></svg>
         PEDIR AHORA
-      </a>
+      </button>
       <a href="#menu" class="btn btn-outline" style="font-size:.78rem;padding:.9rem 2rem;">VER MENÚ COMPLETO</a>
     </div>
   </div>
@@ -795,7 +1071,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
       <p class="sh-sub">Cuando no sabes qué pedir, empieza por aquí. Estas tres no fallan.</p>
     </div>
     <div class="fav-grid">
-      <a href="https://wa.me/51941549748?text=Hola,+quiero+una+Charapita+Power" class="fav-card top-pick rv" style="text-decoration:none">
+      <div class="fav-card top-pick rv">
         <div class="fav-card-media fc-1">
           <span style="position:relative;z-index:1;font-size:5.5rem;">🌶️</span>
         </div>
@@ -806,11 +1082,11 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
           <div class="fav-desc">Cecina frita, plátano maduro y chutney de mango con charapita. La selva entera entre dos panes.</div>
           <div class="fav-footer">
             <div class="fav-price">S/18.90<br><sub>incl. papas</sub></div>
-            <div class="fav-order">Pedir ahora <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <button class="add-btn" onclick="addToCart('La Charapita Power (Clásica)',18.90,'hamburguesa');showToast('¡Charapita Power añadida! 🌶️')">+ Añadir</button>
           </div>
         </div>
-      </a>
-      <a href="https://wa.me/51941549748?text=Hola,+quiero+una+Mega+Carnívora" class="fav-card rv d1" style="text-decoration:none">
+      </div>
+      <div class="fav-card rv d1">
         <div class="fav-card-media fc-2">
           <span style="position:relative;z-index:1;font-size:5.5rem;">🥩</span>
         </div>
@@ -821,11 +1097,11 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
           <div class="fav-desc">Carne + pollo + tocino + chorizo + pepinillos + jamón + queso mozzarella + huevo. Si no la terminas, no mereces llamarte carnívoro.</div>
           <div class="fav-footer">
             <div class="fav-price">S/16.90<br><sub>incl. papas</sub></div>
-            <div class="fav-order">Pedir ahora <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <button class="add-btn" onclick="addToCart('Mega Carnívora',16.90,'hamburguesa');showToast('¡Mega Carnívora añadida! 🥩')">+ Añadir</button>
           </div>
         </div>
-      </a>
-      <a href="https://wa.me/51941549748?text=Hola,+quiero+una+La+Quesona" class="fav-card rv d2" style="text-decoration:none">
+      </div>
+      <div class="fav-card rv d2">
         <div class="fav-card-media fc-3">
           <span style="position:relative;z-index:1;font-size:5.5rem;">🧀</span>
         </div>
@@ -836,10 +1112,10 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
           <div class="fav-desc">Triple queso: cheddar + mozzarella + edam. Con aros de cebolla empanizados. Tres quesos, cero culpa. Pura cremosidad.</div>
           <div class="fav-footer">
             <div class="fav-price">S/15.90<br><sub>incl. papas</sub></div>
-            <div class="fav-order">Pedir ahora <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <button class="add-btn" onclick="addToCart('La Quesona',15.90,'hamburguesa');showToast('¡La Quesona añadida! 🧀')">+ Añadir</button>
           </div>
         </div>
-      </a>
+      </div>
     </div>
   </div>
 </section>
@@ -892,8 +1168,8 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
             </div>
           </div>
           <div class="chara-btns">
-            <a href="https://wa.me/51941549748?text=Hola,+quiero+una+Charapita+Power" class="btn btn-red btn-sm">PEDIR AHORA</a>
-            <a href="https://wa.me/51941549748?text=Hola,+quiero+una+Charapita+Power+versión+XL" class="btn btn-outline btn-sm">PEDIR VERSIÓN XL</a>
+            <button class="btn btn-red btn-sm" onclick="addToCart('La Charapita Power (Clásica)',18.90,'hamburguesa');showToast('¡Charapita Power añadida! 🌶️')">PEDIR CLÁSICA</button>
+            <button class="btn btn-outline btn-sm" onclick="addToCart('La Charapita Power (XL)',24.90,'hamburguesa');showToast('¡Charapita Power XL añadida! 🔥')">PEDIR VERSIÓN XL</button>
           </div>
         </div>
       </div>
@@ -917,6 +1193,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
             <div class="bcard-foot">
               <div class="bcard-price">S/8.50<br><sub>incl. papas</sub></div>
               <div class="bcard-pill">Entry level</div>
+              <button class="add-btn" style="margin-top:.6rem;width:100%;justify-content:center" onclick="addToCart('La Intocable',8.5,'hamburguesa');showToast('¡La Intocable añadida! 🍔')">+ Añadir al pedido</button>
             </div>
           </div>
         </div>
@@ -932,6 +1209,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
             <div class="bcard-foot">
               <div class="bcard-price">S/9.90<br><sub>incl. papas</sub></div>
               <div class="bcard-pill">Signature</div>
+              <button class="add-btn" style="margin-top:.6rem;width:100%;justify-content:center" onclick="addToCart('La Pergolita',9.9,'hamburguesa');showToast('¡La Pergolita añadida! 🍔')">+ Añadir al pedido</button>
             </div>
           </div>
         </div>
@@ -947,6 +1225,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
             <div class="bcard-foot">
               <div class="bcard-price">S/12.90<br><sub>incl. papas</sub></div>
               <div class="bcard-pill">Tropical</div>
+              <button class="add-btn" style="margin-top:.6rem;width:100%;justify-content:center" onclick="addToCart('Piña Loca',12.9,'hamburguesa');showToast('¡Piña Loca añadida! 🍔')">+ Añadir al pedido</button>
             </div>
           </div>
         </div>
@@ -971,6 +1250,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
             <div class="bcard-foot">
               <div class="bcard-price">S/13.90<br><sub>incl. papas</sub></div>
               <div class="bcard-pill" style="color:var(--gold);background:rgba(232,168,32,.1)">Best seller</div>
+              <button class="add-btn" style="margin-top:.6rem;width:100%;justify-content:center" onclick="addToCart('La Soberana Criolla',13.9,'hamburguesa');showToast('¡La Soberana Criolla añadida! 🍔')">+ Añadir al pedido</button>
             </div>
           </div>
         </div>
@@ -986,6 +1266,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
             <div class="bcard-foot">
               <div class="bcard-price">S/10.90<br><sub>incl. papas</sub></div>
               <div class="bcard-pill">Pollo</div>
+              <button class="add-btn" style="margin-top:.6rem;width:100%;justify-content:center" onclick="addToCart('La Lebens Queen',10.9,'hamburguesa');showToast('¡La Lebens Queen añadida! 🍔')">+ Añadir al pedido</button>
             </div>
           </div>
         </div>
@@ -1001,6 +1282,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
             <div class="bcard-foot">
               <div class="bcard-price">S/15.90<br><sub>incl. papas</sub></div>
               <div class="bcard-pill" style="color:var(--gold);background:rgba(232,168,32,.1)">Premium</div>
+              <button class="add-btn" style="margin-top:.6rem;width:100%;justify-content:center" onclick="addToCart('La Quesona',15.9,'hamburguesa');showToast('¡La Quesona añadida! 🍔')">+ Añadir al pedido</button>
             </div>
           </div>
         </div>
@@ -1016,6 +1298,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
             <div class="bcard-foot">
               <div class="bcard-price">S/16.90<br><sub>incl. papas</sub></div>
               <div class="bcard-pill" style="color:var(--red);background:rgba(184,32,0,.1)">Épica</div>
+              <button class="add-btn" style="margin-top:.6rem;width:100%;justify-content:center" onclick="addToCart('Mega Carnívora',16.9,'hamburguesa');showToast('¡Mega Carnívora añadida! 🍔')">+ Añadir al pedido</button>
             </div>
           </div>
         </div>
@@ -1036,7 +1319,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
               <span class="bp-label">Precio base · Clásica</span>
               <span class="bp-val">S/8.00</span>
             </div>
-            <a href="https://wa.me/51941549748?text=Hola,+quiero+una+Salchipapa+y+me+gustaría+personalizarla" class="btn btn-gold" style="width:100%;justify-content:center">PEDIR Y PERSONALIZAR</a>
+            <a href="javascript:void(0)" onclick="openSalchiModal()" class="btn btn-gold" style="width:100%;justify-content:center">PEDIR Y PERSONALIZAR</a>
           </div>
         </div>
         <div class="extras-panel">
@@ -1067,7 +1350,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
           <div class="bcard-body">
             <div class="bcard-name">Papas clásicas</div>
             <div class="bcard-desc">Crocantes y doradas. El clásico que nunca falla.</div>
-            <div class="bcard-foot"><div class="bcard-price">S/4.50</div><div class="bcard-pill">Clásico</div></div>
+            <div class="bcard-foot" style="flex-direction:column;align-items:stretch;gap:.5rem"><div style="display:flex;justify-content:space-between;align-items:center"><div class="bcard-price">S/4.50</div><div class="bcard-pill">Clásico</div></div><button class="add-btn" style="width:100%;justify-content:center" onclick="addToCart('Papas clásicas',4.5,'papas');showToast('¡Papas clásicas añadido! 🍟')">+ Añadir</button></div>
           </div>
         </div>
         <div class="bcard">
@@ -1077,7 +1360,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
           <div class="bcard-body">
             <div class="bcard-name">Papas al hilo</div>
             <div class="bcard-desc">Finitas y crocantes. Ideales para snackear.</div>
-            <div class="bcard-foot"><div class="bcard-price">S/5.50</div><div class="bcard-pill">Especial</div></div>
+            <div class="bcard-foot" style="flex-direction:column;align-items:stretch;gap:.5rem"><div style="display:flex;justify-content:space-between;align-items:center"><div class="bcard-price">S/5.50</div><div class="bcard-pill">Especial</div></div><button class="add-btn" style="width:100%;justify-content:center" onclick="addToCart('Papas al hilo',5.5,'papas');showToast('¡Papas al hilo añadido! 🍟')">+ Añadir</button></div>
           </div>
         </div>
         <div class="bcard">
@@ -1087,7 +1370,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
           <div class="bcard-body">
             <div class="bcard-name">Aros de cebolla</div>
             <div class="bcard-desc">Empanizados y dorados. Crunch nivel élite.</div>
-            <div class="bcard-foot"><div class="bcard-price">S/5.50</div><div class="bcard-pill">Premium</div></div>
+            <div class="bcard-foot" style="flex-direction:column;align-items:stretch;gap:.5rem"><div style="display:flex;justify-content:space-between;align-items:center"><div class="bcard-price">S/5.50</div><div class="bcard-pill">Premium</div></div><button class="add-btn" style="width:100%;justify-content:center" onclick="addToCart('Aros de cebolla',5.5,'papas');showToast('¡Aros de cebolla añadido! 🍟')">+ Añadir</button></div>
           </div>
         </div>
       </div>
@@ -1096,12 +1379,12 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
     <!-- BEBIDAS -->
     <div class="mpanel" id="tp-bebidas">
       <div class="burger-grid rv">
-        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Inka Kola</div><div class="bcard-desc">La bebida del Perú. Refrescante y golden.</div><div class="bcard-foot"><div class="bcard-price">S/3.50</div><div class="bcard-pill">Gaseosa</div></div></div></div>
-        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Coca Kola</div><div class="bcard-desc">El clásico que siempre acompaña.</div><div class="bcard-foot"><div class="bcard-price">S/3.50</div><div class="bcard-pill">Gaseosa</div></div></div></div>
-        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Sporade</div><div class="bcard-desc">Hidratante para los valientes.</div><div class="bcard-foot"><div class="bcard-price">S/3.00</div><div class="bcard-pill">Isotónica</div></div></div></div>
-        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Café</div><div class="bcard-desc">Para comenzar bien o cerrar fuerte.</div><div class="bcard-foot"><div class="bcard-price">S/3.00</div><div class="bcard-pill">Caliente</div></div></div></div>
-        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Té · Manzanilla · Anís</div><div class="bcard-desc">Infusiones calientes para cerrar con calma.</div><div class="bcard-foot"><div class="bcard-price">S/2.50</div><div class="bcard-pill">Infusión</div></div></div></div>
-        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Agua</div><div class="bcard-desc">Natural. Esencial. Necesaria.</div><div class="bcard-foot"><div class="bcard-price">S/2.00</div><div class="bcard-pill">Natural</div></div></div></div>
+        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Inka Kola</div><div class="bcard-desc">La bebida del Perú. Refrescante y golden.</div><div class="bcard-foot" style="flex-direction:column;align-items:stretch;gap:.5rem"><div style="display:flex;justify-content:space-between;align-items:center"><div class="bcard-price">S/3.50</div><div class="bcard-pill">Gaseosa</div></div><button class="add-btn" style="width:100%;justify-content:center" onclick="addToCart('Inka Kola',3.5,'bebida');showToast('¡Inka Kola añadida! 🥤')">+ Añadir</button></div></div></div>
+        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Coca Kola</div><div class="bcard-desc">El clásico que siempre acompaña.</div><div class="bcard-foot" style="flex-direction:column;align-items:stretch;gap:.5rem"><div style="display:flex;justify-content:space-between;align-items:center"><div class="bcard-price">S/3.50</div><div class="bcard-pill">Gaseosa</div></div><button class="add-btn" style="width:100%;justify-content:center" onclick="addToCart('Coca Kola',3.5,'bebida');showToast('¡Coca Kola añadida! 🥤')">+ Añadir</button></div></div></div>
+        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Sporade</div><div class="bcard-desc">Hidratante para los valientes.</div><div class="bcard-foot" style="flex-direction:column;align-items:stretch;gap:.5rem"><div style="display:flex;justify-content:space-between;align-items:center"><div class="bcard-price">S/3.00</div><div class="bcard-pill">Isotónica</div></div><button class="add-btn" style="width:100%;justify-content:center" onclick="addToCart('Sporade',3.0,'bebida');showToast('¡Sporade añadida! 🥤')">+ Añadir</button></div></div></div>
+        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Café</div><div class="bcard-desc">Para comenzar bien o cerrar fuerte.</div><div class="bcard-foot" style="flex-direction:column;align-items:stretch;gap:.5rem"><div style="display:flex;justify-content:space-between;align-items:center"><div class="bcard-price">S/3.00</div><div class="bcard-pill">Caliente</div></div><button class="add-btn" style="width:100%;justify-content:center" onclick="addToCart('Café',3.0,'bebida');showToast('¡Café añadida! 🥤')">+ Añadir</button></div></div></div>
+        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Té · Manzanilla · Anís</div><div class="bcard-desc">Infusiones calientes para cerrar con calma.</div><div class="bcard-foot" style="flex-direction:column;align-items:stretch;gap:.5rem"><div style="display:flex;justify-content:space-between;align-items:center"><div class="bcard-price">S/2.50</div><div class="bcard-pill">Infusión</div></div><button class="add-btn" style="width:100%;justify-content:center" onclick="addToCart('Té · Manzanilla · Anís',2.5,'bebida');showToast('¡Té · Manzanilla · Anís añadida! 🥤')">+ Añadir</button></div></div></div>
+        <div class="bcard"><div class="bcard-body" style="padding-top:1.5rem"><div class="bcard-name">Agua</div><div class="bcard-desc">Natural. Esencial. Necesaria.</div><div class="bcard-foot" style="flex-direction:column;align-items:stretch;gap:.5rem"><div style="display:flex;justify-content:space-between;align-items:center"><div class="bcard-price">S/2.00</div><div class="bcard-pill">Natural</div></div><button class="add-btn" style="width:100%;justify-content:center" onclick="addToCart('Agua',2.0,'bebida');showToast('¡Agua añadida! 🥤')">+ Añadir</button></div></div></div>
       </div>
     </div>
   </div>
@@ -1126,7 +1409,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
         </div>
         <div class="combo-footer">
           <span class="combo-save">🟢 Ahorras hasta S/2.50</span>
-          <a href="https://wa.me/51941549748?text=Hola,+quiero+el+Combo+Universitario" class="btn btn-outline btn-sm" style="width:100%;justify-content:center">PEDIR COMBO</a>
+          <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center" onclick="addCombo('universitario')">AÑADIR COMBO</button>
         </div>
       </div>
       <div class="combo-card featured rv d1">
@@ -1140,7 +1423,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
         </div>
         <div class="combo-footer">
           <span class="combo-save">🟢 Ahorras hasta S/4.50</span>
-          <a href="https://wa.me/51941549748?text=Hola,+quiero+el+Combo+Pareja" class="btn btn-gold btn-sm" style="width:100%;justify-content:center">PEDIR COMBO</a>
+          <button class="btn btn-gold btn-sm" style="width:100%;justify-content:center" onclick="addCombo('pareja')">AÑADIR COMBO</button>
         </div>
       </div>
       <div class="combo-card rv d2">
@@ -1153,7 +1436,7 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
         </div>
         <div class="combo-footer">
           <span class="combo-save">🟢 Ahorras hasta S/8+</span>
-          <a href="https://wa.me/51941549748?text=Hola,+quiero+el+Combo+Familiar" class="btn btn-outline btn-sm" style="width:100%;justify-content:center">PEDIR COMBO</a>
+          <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center" onclick="addCombo('familiar')">AÑADIR COMBO</button>
         </div>
       </div>
     </div>
@@ -1323,7 +1606,134 @@ footer{background:#050300;padding:3.5rem 2rem 2rem}
   </div>
 </footer>
 
-<!-- FLOATING WA -->
+<!-- ══ CARRITO FLOTANTE ══ -->
+<button id="cart-float" onclick="openCartModal()">
+  🛒 VER PEDIDO <span class="cart-badge" id="cart-count">0</span>
+</button>
+
+<!-- ══ COMBO NUDGE ══ -->
+<div id="combo-nudge">
+  <button class="nudge-close" onclick="dismissNudge()">✕</button>
+  <div class="nudge-icon">🎯</div>
+  <div class="nudge-text" id="nudge-text">Agrega productos y descubre combos automáticos</div>
+  <div class="nudge-bar-track"><div class="nudge-bar-fill" id="nudge-bar" style="width:0%"></div></div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast"></div>
+
+<!-- ══ MODAL: CARRITO + CHECKOUT ══ -->
+<div class="modal-overlay" id="cart-modal-overlay" onclick="if(event.target===this)closeCartModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">🛒 Tu Pedido</div>
+      <button class="modal-close" onclick="closeCartModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="combo-banner-slot"></div>
+      <div class="cart-items" id="cart-items-list"></div>
+      <div class="cart-summary" id="cart-summary"></div>
+
+      <div style="margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid rgba(250,243,224,.08)">
+        <div class="form-group">
+          <label class="form-label">Tu nombre</label>
+          <input type="text" class="form-input" id="f-nombre" placeholder="Ej. Carlos Rodríguez">
+        </div>
+        <div class="form-group">
+          <label class="form-label">¿Cómo lo recibes?</label>
+          <div class="radio-group">
+            <label class="radio-opt checked" id="opt-llevar">
+              <input type="radio" name="despacho" value="Para Llevar (Paso a recoger)" checked onchange="updateDespachoUI()"> 🛵 Para llevar (paso a recoger)
+            </label>
+            <label class="radio-opt" id="opt-mesa">
+              <input type="radio" name="despacho" value="En Mesa" onchange="updateDespachoUI()"> 🍽️ Comer en mesa
+            </label>
+            <label class="radio-opt" id="opt-delivery">
+              <input type="radio" name="despacho" value="Delivery a domicilio" onchange="updateDespachoUI()"> 🏠 Delivery a domicilio
+            </label>
+          </div>
+        </div>
+        <div class="form-group" id="mesa-num-group" style="display:none">
+          <label class="form-label">N° de mesa</label>
+          <input type="text" class="form-input" id="f-mesa" placeholder="Ej. Mesa 4">
+        </div>
+        <div class="form-group" id="direccion-group" style="display:none">
+          <label class="form-label">Dirección de entrega</label>
+          <input type="text" class="form-input" id="f-direccion" placeholder="Calle, número, referencia">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Método de pago</label>
+          <select class="form-select" id="f-pago" onchange="updatePagoUI()">
+            <option value="Yape">📱 Yape</option>
+            <option value="Plin">📱 Plin</option>
+            <option value="Efectivo">💵 Efectivo</option>
+          </select>
+        </div>
+        <div class="qr-zone" id="qr-zone">
+          <div class="qr-box">▦</div>
+          <div class="qr-label">Escanea, paga y adjunta tu <strong>voucher</strong> en el chat de WhatsApp para confirmar tu pedido.</div>
+        </div>
+        <button class="submit-wa-btn" id="submit-btn" onclick="enviarWhatsApp()">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="white"><path d="M10 1C5.03 1 1 5.03 1 10c0 1.59.42 3.08 1.14 4.38L1 19l4.69-1.15A8.97 8.97 0 0010 19c4.97 0 9-4.03 9-9s-4.03-9-9-9zm4.48 12.52c-.2.55-1.14 1.05-1.57 1.09-.4.04-.77.18-2.6-.54-2.41-.96-3.97-3.39-4.09-3.55-.12-.16-.96-1.28-.96-2.44s.62-1.73.84-1.97c.22-.24.48-.3.64-.3l.46.01c.15 0 .35-.06.55.42.2.5.68 1.66.74 1.78.06.12.1.26.02.42-.08.16-.12.26-.24.4-.12.14-.25.31-.36.42-.12.12-.24.25-.1.49.14.24.62.96 1.33 1.55.92.78 1.69 1.02 1.93 1.14.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.14 1.13z"/></svg>
+          ENVIAR PEDIDO POR WHATSAPP
+        </button>
+        <p style="text-align:center;font-size:.68rem;color:rgba(250,243,224,.3);margin-top:.7rem">
+          Al enviar, se abrirá WhatsApp con tu comanda lista para confirmar.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: CONFIGURADOR SALCHIPAPA ══ -->
+<div class="modal-overlay" id="salchi-modal-overlay" onclick="if(event.target===this)closeSalchiModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">🍟 Arma tu Salchipapa</div>
+      <button class="modal-close" onclick="closeSalchiModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="salchi-modal-price" id="salchi-modal-price">S/8.00</div>
+      <div class="salchi-modal-base">Base clásica incluida · agrega lo que quieras</div>
+      <div id="topping-rows"></div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:.8rem" onclick="confirmSalchi()">AÑADIR AL PEDIDO</button>
+    </div>
+  </div>
+</div>
+
+<!-- WA FLOAT -->
+
+<!-- ══ MODAL: LOCAL CERRADO ══ -->
+<div class="modal-overlay" id="closed-modal-overlay" onclick="if(event.target===this)closeClosedModal()">
+  <div class="modal-box" style="max-width:400px;text-align:center">
+    <div class="modal-body" style="padding:2.5rem 2rem">
+      <div style="font-size:3.5rem;margin-bottom:1rem">🔴</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;color:var(--cream);margin-bottom:.7rem">
+        Estamos cerrados
+      </div>
+      <p style="font-size:.88rem;color:rgba(250,243,224,.6);line-height:1.8;margin-bottom:1.6rem">
+        ¡Hola! En este momento estamos dejando todo listo para ti.<br>
+        Nuestro horario de atención es:<br>
+        <strong style="color:var(--gold);font-size:1rem">Lunes a Domingo · 5:00 PM – 11:00 PM</strong>
+      </p>
+      <p style="font-size:.8rem;color:rgba(250,243,224,.4);margin-bottom:1.8rem">
+        Puedes revisar la carta ahora y volver cuando abramos. ¡Te esperamos! 🔥🍔
+      </p>
+      <div style="display:flex;flex-direction:column;gap:.6rem">
+        <a href="https://wa.me/51941549748?text=Hola,+¿a+qué+hora+abren+hoy?" target="_blank" rel="noopener"
+           class="btn btn-gold" style="justify-content:center;width:100%"
+           onclick="closeClosedModal()">
+          Preguntar horario por WhatsApp
+        </a>
+        <button onclick="closeClosedModal()"
+                style="background:rgba(250,243,224,.06);border:1px solid rgba(250,243,224,.1);color:rgba(250,243,224,.6);
+                       padding:.7rem;border-radius:4px;cursor:pointer;font-size:.8rem">
+          Ver la carta igual
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 <a href="https://wa.me/51941549748?text=Hola,+quiero+hacer+un+pedido" class="wa-float" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
   <svg width="30" height="30" viewBox="0 0 28 28" fill="white">
     <path d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 2.22.59 4.31 1.6 6.13L1.5 26.5l6.51-1.61A12.44 12.44 0 0014 26.5c6.9 0 12.5-5.6 12.5-12.5S20.9 1.5 14 1.5zm6.27 17.53c-.27.77-1.6 1.47-2.2 1.53-.56.06-1.08.25-3.63-.76-2.8-1.07-4.64-3.86-4.78-4.04-.14-.18-1.16-1.55-1.16-2.96s.75-2.1 1.02-2.39c.27-.29.59-.36.79-.36l.55.01c.17 0 .42-.07.66.51.24.6.82 2.01.89 2.16.07.15.12.32.02.51-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.75 1.24 1.61 2.01 1.11.94 2.04 1.23 2.33 1.37.29.14.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.14.26.1 1.69.8 1.99.94.29.14.49.21.56.33.08.12.08.71-.19 1.38z"/>
@@ -1362,6 +1772,378 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-68,behavior:'smooth'});}
   });
 });
+
+/* ═══════════════════════════════════════════════════
+   SISTEMA DE CARRITO INTELIGENTE — LA PÉRGOLA
+   Carrito + combos automáticos + validador de horario +
+   nudge de "te falta para el siguiente combo" + QR dinámico
+   ═══════════════════════════════════════════════════ */
+
+let carrito = [];
+const WSP_PRINCIPAL = "51941549748";
+
+const TOPPINGS_SALCHI = [
+  {nombre:"Huevo",emoji:"🥚",precio:2.00},
+  {nombre:"Tocino",emoji:"🥓",precio:2.00},
+  {nombre:"Queso Cheddar",emoji:"🧀",precio:2.00},
+  {nombre:"Queso Mozzarella",emoji:"🧀",precio:2.00},
+  {nombre:"Chorizo",emoji:"🌭",precio:3.00},
+  {nombre:"Frankfurter",emoji:"🌭",precio:4.00},
+  {nombre:"Carne",emoji:"🥩",precio:4.00},
+  {nombre:"Aros de cebolla",emoji:"🧅",precio:3.90},
+];
+let toppingsSeleccionados = [];
+
+const COMBOS = {
+  universitario: {nombre:"Combo Universitario",precio:14.90,desc:"1 hamburguesa + papas + 1 gaseosa"},
+  pareja:        {nombre:"Combo Pareja",precio:29.90,desc:"2 hamburguesas + 2 papas + 2 gaseosas"},
+  familiar:      {nombre:"Combo Familiar",precio:59.90,desc:"4 hamburguesas + 4 papas + 4 gaseosas"},
+};
+
+/* ───── Horario y tiempo de espera ───── */
+// Horario real: Lunes a Domingo 5:00 PM (17h) a 11:00 PM (23h)
+const HORA_APERTURA = 17;
+const HORA_CIERRE   = 23;
+
+function verificarHorarioAtencion(){
+  const ahora = new Date();
+  // Forzar zona horaria de Perú (UTC-5)
+  const peruOffset = -5 * 60;
+  const localOffset = ahora.getTimezoneOffset();
+  const peruTime = new Date(ahora.getTime() + (localOffset + peruOffset) * 60000);
+  const hora   = peruTime.getHours();
+  const minuto = peruTime.getMinutes();
+  return (hora > HORA_APERTURA || (hora === HORA_APERTURA && minuto >= 0)) && hora < HORA_CIERRE;
+}
+
+function checkHorario(){
+  const abierto = verificarHorarioAtencion();
+  const ahora = new Date();
+  const peruOffset = -5 * 60;
+  const localOffset = ahora.getTimezoneOffset();
+  const peruTime = new Date(ahora.getTime() + (localOffset + peruOffset) * 60000);
+  const hora = peruTime.getHours();
+
+  const bar = document.getElementById('status-bar');
+  const txt = document.getElementById('sb-open-text');
+  const waitWrap = document.getElementById('sb-wait-wrap');
+
+  if(abierto){
+    bar.classList.remove('closed');
+    txt.textContent = '✅ Abierto ahora · Pedidos disponibles';
+    waitWrap.style.display = 'flex';
+    // Tiempo de espera dinámico: hora pico 7pm–9pm
+    const wait = (hora >= 19 && hora <= 21) ? "25–30 min" : "15–20 min";
+    document.getElementById('sb-wait').textContent = wait;
+  } else {
+    bar.classList.add('closed');
+    txt.textContent = '🔴 Cerrado ahora · Horario: 5:00 PM – 11:00 PM · Lunes a Domingo';
+    waitWrap.style.display = 'none';
+  }
+  return abierto;
+}
+checkHorario();
+setInterval(checkHorario, 60000);
+
+/* ───── Toast ───── */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* ───── Carrito core ───── */
+function addToCart(nombre, precio, tipo){
+  if(!verificarHorarioAtencion()){ showHorarioClosed(); return; }
+  carrito.push({nombre, precio: parseFloat(precio), tipo});
+  updateCartUI();
+  checkComboNudge();
+}
+
+function removeFromCart(index){
+  carrito.splice(index,1);
+  updateCartUI();
+  renderCartModal();
+  checkComboNudge();
+}
+
+function updateCartUI(){
+  const btn = document.getElementById('cart-float');
+  const count = document.getElementById('cart-count');
+  count.textContent = carrito.length;
+  if(carrito.length>0){ btn.classList.add('show'); } else { btn.classList.remove('show'); closeCartModal(); }
+}
+
+/* ───── Cálculo de combos automáticos ───── */
+function calcularTotales(){
+  let subtotal = 0;
+  let nHamb=0, nPapas=0, nBebidas=0, nCombosManual=0, subtotalCombos=0;
+
+  carrito.forEach(item=>{
+    subtotal += item.precio;
+    if(item.tipo==='combo'){ nCombosManual++; subtotalCombos += item.precio; }
+    else if(item.tipo==='hamburguesa') nHamb++;
+    else if(item.tipo==='papas') nPapas++;
+    else if(item.tipo==='bebida') nBebidas++;
+  });
+
+  // Solo aplica descuento automático sobre los items sueltos (no sobre combos ya añadidos)
+  let descuento = 0, motivo = "";
+  if(nHamb>=4 && nPapas>=4 && nBebidas>=4){
+    descuento = 8.00; motivo = "¡Combo Familiar activado automáticamente! 🎉";
+  } else if(nHamb>=2 && nPapas>=2 && nBebidas>=2){
+    descuento = 4.50; motivo = "¡Combo Pareja activado automáticamente! 👫";
+  } else if(nHamb>=1 && nPapas>=1 && nBebidas>=1){
+    descuento = 2.50; motivo = "¡Combo Universitario activado automáticamente! 🎓";
+  }
+
+  const total = Math.max(0, subtotal - descuento);
+  return {subtotal, descuento, motivo, total, nHamb, nPapas, nBebidas};
+}
+
+/* ───── Nudge: "te faltan S/X para el combo" ───── */
+function checkComboNudge(){
+  const nudge = document.getElementById('combo-nudge');
+  if(nudge.dataset.dismissed === 'true') return;
+  const {nHamb,nPapas,nBebidas} = calcularTotales();
+
+  let texto = "", pct = 0;
+  if(nHamb===0 && carrito.length===0){
+    nudge.classList.remove('show');
+    return;
+  }
+  // Progreso hacia el combo universitario
+  if(nHamb<1 || nPapas<1 || nBebidas<1){
+    const faltan = [];
+    if(nHamb<1) faltan.push("una hamburguesa 🍔");
+    if(nPapas<1) faltan.push("una papa 🍟");
+    if(nBebidas<1) faltan.push("una bebida 🥤");
+    pct = ((3-faltan.length)/3)*100;
+    texto = `Te falta agregar <strong>${faltan.join(' y ')}</strong> para activar el <strong>Combo Universitario</strong> y ahorrar S/2.50`;
+  } else if(nHamb<2 || nPapas<2 || nBebidas<2){
+    pct = 60;
+    texto = `¡Ya tienes el Combo Universitario! Agrega <strong>1 hamburguesa, 1 papa y 1 bebida más</strong> y desbloqueas el <strong>Combo Pareja</strong> (ahorras S/4.50)`;
+  } else if(nHamb<4 || nPapas<4 || nBebidas<4){
+    pct = 85;
+    texto = `¡Vas por el <strong>Combo Familiar</strong>! Solo faltan algunos productos más para ahorrar hasta <strong>S/8.00</strong>`;
+  } else {
+    pct = 100;
+    texto = `🎉 ¡<strong>Combo Familiar activado</strong>! Estás ahorrando el máximo posible`;
+  }
+  document.getElementById('nudge-text').innerHTML = texto;
+  document.getElementById('nudge-bar').style.width = pct+'%';
+  nudge.classList.add('show');
+}
+function dismissNudge(){
+  const nudge = document.getElementById('combo-nudge');
+  nudge.classList.remove('show');
+  nudge.dataset.dismissed = 'true';
+  setTimeout(()=>{ nudge.dataset.dismissed='false'; }, 25000);
+}
+
+/* ───── Combos manuales (botón "Añadir combo") ───── */
+function addCombo(key){
+  const c = COMBOS[key];
+  carrito.push({nombre:c.nombre, precio:c.precio, tipo:'combo'});
+  updateCartUI();
+  showToast(`¡${c.nombre} añadido! 🎉`);
+  checkComboNudge();
+}
+
+/* ───── Modal carrito bloqueado (local cerrado) ───── */
+function showHorarioClosed(){
+  const ov = document.getElementById('closed-modal-overlay');
+  ov.classList.add('open');
+  requestAnimationFrame(()=>ov.classList.add('vis'));
+  document.body.style.overflow='hidden';
+}
+function closeClosedModal(){
+  const ov = document.getElementById('closed-modal-overlay');
+  ov.classList.remove('vis');
+  setTimeout(()=>{ ov.classList.remove('open'); document.body.style.overflow=''; }, 250);
+}
+
+/* ───── Modal del carrito ───── */
+function openCartModal(){
+  if(!verificarHorarioAtencion()){ showHorarioClosed(); return; }
+  if(carrito.length===0){ showToast('Tu carrito está vacío. ¡Agrega algo rico! 🍔'); return; }
+  renderCartModal();
+  const ov = document.getElementById('cart-modal-overlay');
+  ov.classList.add('open');
+  requestAnimationFrame(()=>ov.classList.add('vis'));
+  document.body.style.overflow='hidden';
+}
+function closeCartModal(){
+  const ov = document.getElementById('cart-modal-overlay');
+  ov.classList.remove('vis');
+  setTimeout(()=>{ ov.classList.remove('open'); document.body.style.overflow=''; }, 250);
+}
+
+function renderCartModal(){
+  const list = document.getElementById('cart-items-list');
+  const summary = document.getElementById('cart-summary');
+  const banner = document.getElementById('combo-banner-slot');
+
+  if(carrito.length===0){
+    list.innerHTML = `<div class="cart-empty"><span class="cart-empty-icon">🛒</span>Tu carrito está vacío</div>`;
+    summary.innerHTML='';
+    banner.innerHTML='';
+    return;
+  }
+
+  list.innerHTML = carrito.map((item,i)=>`
+    <div class="cart-item">
+      <span class="ci-name">${item.nombre}</span>
+      <span style="display:flex;align-items:center;gap:.5rem">
+        <span class="ci-price">S/${item.precio.toFixed(2)}</span>
+        <button class="ci-remove" onclick="removeFromCart(${i})">✕</button>
+      </span>
+    </div>`).join('');
+
+  const calc = calcularTotales();
+
+  banner.innerHTML = calc.descuento>0
+    ? `<div class="combo-banner">🎉 <span>${calc.motivo}</span></div>`
+    : '';
+
+  let html = `<div class="cs-row"><span>Subtotal</span><span>S/${calc.subtotal.toFixed(2)}</span></div>`;
+  if(calc.descuento>0){
+    html += `<div class="cs-row discount"><span>Descuento combo</span><span>−S/${calc.descuento.toFixed(2)}</span></div>`;
+  }
+  html += `<div class="cs-total"><span class="cs-total-label">Total a pagar</span><span class="cs-total-val">S/${calc.total.toFixed(2)}</span></div>`;
+  summary.innerHTML = html;
+}
+
+/* ───── Despacho UI toggle ───── */
+function updateDespachoUI(){
+  document.querySelectorAll('.radio-opt').forEach(o=>o.classList.remove('checked'));
+  const checked = document.querySelector('input[name="despacho"]:checked');
+  checked.closest('.radio-opt').classList.add('checked');
+  document.getElementById('mesa-num-group').style.display = checked.value==='En Mesa' ? 'block':'none';
+  document.getElementById('direccion-group').style.display = checked.value==='Delivery a domicilio' ? 'block':'none';
+}
+
+/* ───── QR dinámico según método de pago ───── */
+function updatePagoUI(){
+  const metodo = document.getElementById('f-pago').value;
+  const zone = document.getElementById('qr-zone');
+  if(metodo==='Yape' || metodo==='Plin'){
+    zone.classList.add('show');
+    zone.querySelector('.qr-box').textContent = metodo==='Yape' ? '📱' : '📲';
+    zone.querySelector('.qr-label').innerHTML = `Escanea con <strong>${metodo}</strong>, paga y adjunta tu <strong>voucher</strong> en el chat de WhatsApp para confirmar tu pedido.`;
+  } else {
+    zone.classList.remove('show');
+  }
+}
+
+/* ───── Envío final a WhatsApp ───── */
+function enviarWhatsApp(){
+  // ── Bloqueo por horario ──────────────────────────────────────────
+  if(!verificarHorarioAtencion()){
+    closeCartModal();
+    showHorarioClosed();
+    return;
+  }
+  // ────────────────────────────────────────────────────────────────
+  if(carrito.length===0){ showToast('Tu carrito está vacío'); return; }
+  const nombre = document.getElementById('f-nombre').value.trim();
+  if(!nombre){ showToast('⚠️ Por favor ingresa tu nombre'); document.getElementById('f-nombre').focus(); return; }
+
+  const despachoEl = document.querySelector('input[name="despacho"]:checked');
+  const despacho = despachoEl.value;
+  const pago = document.getElementById('f-pago').value;
+  const mesa = document.getElementById('f-mesa').value.trim();
+  const direccion = document.getElementById('f-direccion').value.trim();
+
+  if(despacho==='En Mesa' && !mesa){ showToast('⚠️ Indica tu número de mesa'); return; }
+  if(despacho==='Delivery a domicilio' && !direccion){ showToast('⚠️ Indica tu dirección de entrega'); return; }
+
+  const calc = calcularTotales();
+
+  let msg = `¡Hola La Pérgola! 🔥 Quiero hacer un pedido desde la web:\n\n🍔 *DETALLE DE COMANDA:*\n`;
+  carrito.forEach(item=>{
+    msg += `- 1x ${item.nombre} → S/${item.precio.toFixed(2)}\n`;
+  });
+  msg += `-----------------------------------------\n`;
+  msg += `💰 Subtotal: S/${calc.subtotal.toFixed(2)}\n`;
+  if(calc.descuento>0){
+    msg += `🎁 Descuento (${calc.motivo.replace(/<\/?strong>/g,'').replace('¡','').replace('!','')}): −S/${calc.descuento.toFixed(2)}\n`;
+  }
+  msg += `🔥 *TOTAL A PAGAR: S/${calc.total.toFixed(2)}*\n`;
+  msg += `-----------------------------------------\n\n`;
+  msg += `🛵 *TIPO DE ENTREGA:* ${despacho}\n`;
+  if(mesa) msg += `🍽️ *Mesa:* ${mesa}\n`;
+  if(direccion) msg += `📍 *Dirección:* ${direccion}\n`;
+  msg += `👤 *CLIENTE:* ${nombre}\n`;
+  msg += `💳 *MÉTODO DE PAGO:* ${pago}\n`;
+  if(pago==='Yape' || pago==='Plin'){
+    msg += `\n*Adjuntaré mi voucher de ${pago} a continuación para procesar la comanda.*`;
+  }
+
+  const url = `https://wa.me/${WSP_PRINCIPAL}?text=${encodeURIComponent(msg)}`;
+
+  carrito = [];
+  updateCartUI();
+  closeCartModal();
+  document.getElementById('combo-nudge').classList.remove('show');
+  window.open(url, '_blank');
+  showToast('¡Pedido enviado! Revisa WhatsApp 🚀');
+}
+
+/* ───── Configurador de Salchipapas ───── */
+function openSalchiModal(){
+  toppingsSeleccionados = [];
+  renderToppings();
+  updateSalchiPrice();
+  const ov = document.getElementById('salchi-modal-overlay');
+  ov.classList.add('open');
+  requestAnimationFrame(()=>ov.classList.add('vis'));
+  document.body.style.overflow='hidden';
+}
+function closeSalchiModal(){
+  const ov = document.getElementById('salchi-modal-overlay');
+  ov.classList.remove('vis');
+  setTimeout(()=>{ ov.classList.remove('open'); document.body.style.overflow=''; }, 250);
+}
+function renderToppings(){
+  const wrap = document.getElementById('topping-rows');
+  wrap.innerHTML = TOPPINGS_SALCHI.map((t,i)=>`
+    <div class="topping-row" id="trow-${i}" onclick="toggleTopping(${i})">
+      <div class="topping-left"><span class="topping-check" id="tcheck-${i}"></span>${t.emoji} ${t.nombre}</div>
+      <div class="topping-price">+S/${t.precio.toFixed(2)}</div>
+    </div>`).join('');
+}
+function toggleTopping(i){
+  const t = TOPPINGS_SALCHI[i];
+  const idx = toppingsSeleccionados.findIndex(x=>x.nombre===t.nombre);
+  const row = document.getElementById(`trow-${i}`);
+  if(idx>-1){ toppingsSeleccionados.splice(idx,1); row.classList.remove('on'); }
+  else { toppingsSeleccionados.push(t); row.classList.add('on'); }
+  updateSalchiPrice();
+}
+function updateSalchiPrice(){
+  let total = 8.00;
+  toppingsSeleccionados.forEach(t=>total+=t.precio);
+  document.getElementById('salchi-modal-price').textContent = 'S/'+total.toFixed(2);
+}
+function confirmSalchi(){
+  let total = 8.00;
+  let nombres = toppingsSeleccionados.map(t=>t.nombre);
+  toppingsSeleccionados.forEach(t=>total+=t.precio);
+  let nombreFinal = "Salchipapa Clásica";
+  if(nombres.length>0) nombreFinal += " (+" + nombres.join(', ') + ")";
+  addToCart(nombreFinal, total, 'salchipapa');
+  showToast('¡Salchipapa añadida a tu pedido! 🍟');
+  closeSalchiModal();
+}
+
+// Init UI states
+updateDespachoUI();
+updatePagoUI();
+
 </script>
 </body>
 </html>
